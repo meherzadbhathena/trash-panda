@@ -79,7 +79,7 @@ h1 img{aspect-ratio:3/2}
 #score .icon,#time .icon{font-size:1.56em}
 #time{left:50%;transform:translateX(-50%);height:calc(var(--ui)*.83);font-size:calc(var(--ui)*.38);top:calc(var(--top)*.84);gap:.24em}
 #time.urgent{color:#ff9693;background:#611e48}
-#chef-zone{position:absolute;left:50%;bottom:calc(97% - var(--horizon));height:var(--cook);aspect-ratio:.59;transform:translateX(-50%)}
+#chef-zone{position:absolute;left:50%;bottom:calc(97% - var(--horizon));height:var(--cook);aspect-ratio:.9;transform:translateX(-50%)}
 #chef{position:absolute;width:100%;height:100%;transform-origin:bottom}
 #chef img{position:absolute;inset:0;height:100%;object-fit:contain;object-position:center bottom;opacity:0}
 #board[data-phase=away] #chef img:first-child,#board[data-phase=turn] #chef img:nth-child(2),#board[data-phase=watch] #chef img:last-child{opacity:1}
@@ -89,7 +89,7 @@ h1 img{aspect-ratio:3/2}
 @keyframes sway{0%,100%{transform:translateY(1%) rotate(-2deg)}50%{transform:translateY(3%) rotate(2deg)}}
 @keyframes turn{0%{transform:scaleX(.55)}65%{transform:scale(1.05)}}
 @keyframes stare{0%{transform:scale(.85)}70%{transform:scale(1.05)}}
-#signal{font-size:clamp(20px,min(3.6vw,3.6vh),42px);background:var(--felt);border:.135em solid var(--ink);box-shadow:inset 0 .1em 0 #ffffffad,0 .14em 0 var(--ink),0 .3em .5em #0a104744;border-radius:1em;position:absolute;left:112%;top:46%;transform:rotate(4deg);display:flex;gap:.26em;align-items:center;padding:.32em .7em;color:#12374b;white-space:nowrap;text-transform:uppercase;line-height:1.28;-webkit-text-stroke:.04em;letter-spacing:.035em}
+#signal{font-size:clamp(15px,min(3.35vw,3.55vh),42px);background:var(--felt);border:.135em solid var(--ink);box-shadow:inset 0 .1em 0 #ffffffad,0 .14em 0 var(--ink),0 .3em .5em #0a104744;border-radius:1em;position:absolute;left:99%;top:46%;transform:rotate(4deg);display:flex;gap:.26em;align-items:center;padding:.32em .7em;color:#12374b;white-space:nowrap;text-transform:uppercase;line-height:1.28;-webkit-text-stroke:.04em;letter-spacing:.035em}
 #signal:before{content:"";position:absolute;left:-.39em;top:45%;width:.51em;height:.51em;background:var(--felt);transform:rotate(40deg);border-left:.135em solid var(--ink);border-bottom:.135em solid var(--ink)}
 #signal i{display:none}
 #board[data-phase=turn]{--felt:#ffcb38}
@@ -136,9 +136,9 @@ h1 img{aspect-ratio:3/2}
 [data-phase=watch] #reach{--high:#ff8799;--light:#ff667e;--mid:#f63c60;--low:#d32b51;--deep:#951747;color:#fff;--shine:#ffbfbd}
 #tip{white-space:nowrap;font-size:clamp(15px,min(2.55vh,2.5vw),25px);text-shadow:0 2px 0 #120b2e;letter-spacing:.015em}
 @media(max-aspect-ratio:1/1){
-  #board{--horizon:38%;--cook:min(34vh,52vw);--snack:min(24vw,15vh);--pan:min(39vw,23vh);--ctrl:min(80vw,50vh)}
-  #chef-zone{left:42%}
-  #signal{font-size:clamp(16px,3.9vw,25px);padding:.36em .46em;left:98%;top:47%}
+  #board{--horizon:38%;--cook:min(32vh,64vw,calc(41% - var(--top) - var(--ui) - 3px));--snack:min(24vw,15vh);--pan:min(39vw,23vh);--ctrl:min(80vw,50vh)}
+  #chef-zone{left:40%;bottom:59%}
+  #signal{font-size:clamp(13px,3.9vw,25px);padding:.36em .46em;left:92%;top:47%}
   #time{top:var(--top);height:var(--ui);font-size:calc(var(--ui)*.42)}
   #score{padding-right:.46em;gap:.13em}
   #score .icon{font-size:1.27em}
@@ -239,7 +239,7 @@ dialog .action{margin:1em auto .1em;width:87%;min-height:2.42em;font-size:1.29em
   #board{--cook: min(39vh,38vw)}
 }
 @media(max-aspect-ratio:1/1){
-  #board{--snack:min(24vw,13vh);--pan:min(39vw,17.7vh);--cook:min(31vh,52vw)}
+  #board{--snack:min(24vw,13vh);--pan:min(39vw,17.7vh)}
   #thief:has(.hat:not([hidden])){width:min(35vw,15.2vh)}
   .plate span{font-size:clamp(16px,min(4.2vw,3.2vh),26px)}
 }
@@ -247,8 +247,6 @@ dialog .action{margin:1em auto .1em;width:87%;min-height:2.42em;font-size:1.29em
   #score{font-size:17px}
   #score .icon{font-size:1.16em}
   #time{font-size:17px;left:56%}
-  #signal{font-size:14px}
-  #chef-zone{left:40%}
 }
 @media(max-width:340px) and (orientation:portrait){
   #tip{font-size:13px}

@@ -1,37 +1,43 @@
 <p align="center">
-  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./promo/cover.webp" alt="Play Trash Panda 2 now. Bandit makes a getaway with the chef's cheeseburger." width="100%"></a>
+  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./promo/cover.webp" width="100%" alt="Play Trash Panda 2. Bandit makes off with a burger while Nia, Ruby and Sunny glare at him."></a>
 </p>
 
-<h1 align="center">How much can you steal in 30 seconds?</h1>
+<h1 align="center">Six chefs. One hungry raccoon. 30 seconds.</h1>
 
 <p align="center">
-  <strong><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Play Trash Panda 2 in your browser</a></strong><br>
-  Hold to reach. Release to steal. Freeze when the chef looks.
+  <strong><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Play now</a> · <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map">Pick a chef</a> · <a href="./promo/chef-heists.mp4">Gameplay video (29 seconds)</a></strong>
 </p>
 
-The watermelon is worth $30. The pineapple cooler is worth $210. You’re halfway across the table when the chef starts to turn. **Do you let go or reach a little farther?**
+Sunny’s back is turned. The watermelon is an easy $30, but the pineapple cooler on the far side is worth $210. You’re reaching past the tacos when she starts to turn. **How long can you hold your nerve?**
 
 <p align="center">
-  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./promo/perfect-steal.webp" width="100%" alt="Animated Beach Party heist. Bandit reaches past the watermelon and taco, grabs the pineapple cooler for $840, then whistles innocently."></a>
-</p>
-
-Release in the pink zone for a **perfect steal**. Land three and you get five seconds of **Fever**. Keep holding and clear the table.
-
-Survive the round and you get one more choice. **Cash out** now, or risk your haul in **Double or Nothing**. Dodge a faster chef for 30 more seconds and steal at least three snacks to double your first haul and keep the extras.
-
-## Where’s dinner?
-
-Start at the Backyard BBQ or open **Map** to try any of the six locations in practice. The yacht chef fakes you out. At the Casino Buffet, the chef turns without a pattern and the snacks are worth **5×**.
-
-<p align="center">
-  <img src="./art/yard.webp" width="32%" alt="Backyard BBQ under string lights" title="Backyard BBQ">
-  <img src="./art/level1.webp" width="32%" alt="Beach Party at sunset" title="Beach Party">
-  <img src="./art/level2.webp" width="32%" alt="Pizza Restaurant with a glowing brick oven" title="Pizza Restaurant">
+  <a href="./promo/chef-heists.mp4"><img src="./promo/sneak-peek.webp" width="100%" alt="Six animated heists. Bandit reaches for a snack, steals it as each chef starts to turn, then whistles innocently. Open the full gameplay video."></a>
   <br>
-  <img src="./art/level3.webp" width="32%" alt="Luxury Yacht overlooking the marina" title="Luxury Yacht">
-  <img src="./art/level4.webp" width="32%" alt="Five-Star Restaurant lit by chandeliers" title="Five-Star Restaurant">
-  <img src="./art/level5.webp" width="32%" alt="Casino Buffet beneath neon lights" title="Casino Buffet">
+  <a href="./promo/chef-heists.mp4">Full gameplay video · MP4 · 6.6 MB</a> &nbsp;·&nbsp; <a href="./promo/all-six-heists.webp">See all six game screens</a>
 </p>
+
+**Hold** to reach farther. **Release** on yellow to steal. **Freeze** on red. Play with a thumb, a mouse or the space bar.
+
+Time that first steal in the pink zone and Sunny’s $210 cooler pays **$840**. Land three perfect steals to trigger five seconds of **Fever**. Keep holding and sweep the table.
+
+## Who’s guarding dinner?
+
+<p align="center">
+  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map"><img src="./promo/meet-the-chefs.webp" width="88%" alt="Pick a chef on the heist map. Ruby at the barbecue, Sunny at the beach, Gia tossing pizza dough, Nia aboard the yacht, Rei serving dessert and Vesper at the casino."></a>
+</p>
+
+| Chef | Heist | What to watch for |
+| --- | --- | --- |
+| **Ruby** | Backyard BBQ | Her long warning gives you time to reach the lobster. |
+| **Sunny** | Beach Party | When the dog distracts her, squeeze in another steal. |
+| **Gia** | Pizza Restaurant | She turns fast. Take the slice while you can. |
+| **Nia** | Luxury Yacht | She fakes you out. Wait for green before reaching again. |
+| **Rei** | Five-Star Restaurant | Her warning is short. Be ready to let go. |
+| **Vesper** | Casino Buffet | Her timing changes every round. The loot pays **5×**. |
+
+[Open the heist map](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map) to play an unlocked venue or try a locked one in **Practice**. Only regular runs earn coins and unlocks.
+
+Survive 30 seconds and you have a choice. **Cash out** or risk the whole haul in **Double or Nothing**. Steal at least three snacks and survive a faster second round to double your first haul and keep the extras.
 
 ## Pick your accomplice
 
@@ -61,7 +67,7 @@ Even a failed heist gets you a souvenir. Share your wanted poster and challenge 
 
 <h3 align="center"><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Can you beat Captain Crumbs’ $1,680 and get away clean?</a></h3>
 
-<p align="center">Play with a thumb, a mouse, or the space bar. Progress saves in this browser.</p>
+<p align="center">No install needed. Your progress saves in this browser.</p>
 
 ---
 
@@ -86,7 +92,7 @@ Use Node.js 22 or newer. The tests use the built-in Node.js test runner and requ
 node --test tests/model-check.cjs tests/interaction.cjs
 ```
 
-The model tests cover timing, scoring, food rotation, and 500 simulated sessions. The interaction tests use simulated browser APIs for inputs, menus, save data, and poster sharing.
+The model tests cover timing, scoring, food rotation, and 500 simulated sessions. The interaction tests use simulated browser APIs for inputs, all six chefs and their 18 poses, venue switching, save data, and poster sharing.
 
 ### Project layout
 
@@ -98,6 +104,7 @@ The model tests cover timing, scoring, food rotation, and 500 simulated sessions
 | `journal.js` | Local saves, daily jobs, and upgrades |
 | `sfx.js`, `wanted.js` | Sound effects and shareable posters |
 | `art/` | Character sprites, food, scenery, icons, and fonts |
+| `promo/` | README art, animated preview, game screens and gameplay video |
 
 The bundled Nunito font is distributed under the [SIL Open Font License](art/OFL.txt).
 

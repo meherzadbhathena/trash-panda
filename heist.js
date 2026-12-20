@@ -1,17 +1,17 @@
 'use strict'
 // Each food column rotates independently, with a signature starter in every venue.
 const venues = [
-  {name:'Backyard BBQ',tier:'Easy',need:0,rate:1,special:[0,1,2],mix:[3,4,5],trait:'Long warnings',event:'grill'},
-  {name:'Beach Party',tier:'Easy',need:2500,rate:1.5,special:[9,10,11],mix:[6,4,8],trait:'Long distractions',event:'dog'},
-  {name:'Pizza Restaurant',tier:'Medium',need:10000,rate:2,special:[12,13,14],mix:[3,1,7],trait:'Rapid turns',event:'phone'},
-  {name:'Luxury Yacht',tier:'Hard',need:25000,rate:3,special:[15,16,17],mix:[9,10,2],trait:'Extra fake-outs',event:'dog'},
-  {name:'Five-Star Restaurant',tier:'Expert',need:50000,rate:4,special:[18,19,20],mix:[0,7,5],trait:'Shorter warnings',event:'phone'},
-  {name:'Casino Buffet',tier:'Extreme',need:100000,rate:5,special:[21,22,23],mix:[6,13,8],trait:'Unpredictable turns',event:'grill'}
+  {name:'Backyard BBQ',chef:'Ruby',tier:'Easy',need:0,rate:1,special:[0,1,2],mix:[3,4,5],trait:'Long warnings',event:'grill'},
+  {name:'Beach Party',chef:'Sunny',tier:'Easy',need:2500,rate:1.5,special:[9,10,11],mix:[6,4,8],trait:'Long distractions',event:'dog'},
+  {name:'Pizza Restaurant',chef:'Gia',tier:'Medium',need:10000,rate:2,special:[12,13,14],mix:[3,1,7],trait:'Rapid turns',event:'phone'},
+  {name:'Luxury Yacht',chef:'Nia',tier:'Hard',need:25000,rate:3,special:[15,16,17],mix:[9,10,2],trait:'Extra fake-outs',event:'dog'},
+  {name:'Five-Star Restaurant',chef:'Rei',tier:'Expert',need:50000,rate:4,special:[18,19,20],mix:[0,7,5],trait:'Shorter warnings',event:'phone'},
+  {name:'Casino Buffet',chef:'Vesper',tier:'Extreme',need:100000,rate:5,special:[21,22,23],mix:[6,13,8],trait:'Unpredictable turns',event:'grill'}
 ]
 const foods=['Drumstick','Cheeseburger','Lobster','Fries','Hot dog','Roast turkey','Donut','Chocolate cake','Sundae','Watermelon','Taco','Pineapple cooler','Garlic bread','Pizza slice','Lasagna','Shrimp','Sushi rolls','Seafood platter','Croissant','Steak','Celebration cake','Soft pretzel','Pancakes','Prime rib','Golden burger']
 const portraitSrc=(hero,pose)=>'art/'+(!hero&&pose<2?'panda'+pose:'r'+hero+'-'+pose)+'.webp'
 const placeSrc=id=>'art/'+(id?'level'+id:'yard')+'.webp'
-const cookSrc=(id,pose)=>'art/'+(id?'c'+id+'-'+pose:'chef'+pose)+'.webp'
+const cookSrc=(id,pose)=>'art/'+(id?'c'+id+'-'+pose:'chef'+pose)+'.webp?v=3'
 const lootSrc=id=>'art/loot'+id+'.webp'
 class Heist {
   static reachTimes = [.44,1.13,1.90]

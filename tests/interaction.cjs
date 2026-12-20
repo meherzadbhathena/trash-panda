@@ -10,7 +10,7 @@ const scripts=[...markup.matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]);
 const noop=()=>{},flush=()=>new Promise(r=>setImmediate(r));
 const keyName='trashpanda-save-2';
 const storeFrom=data=>new Map([[keyName,JSON.stringify(data)]]);
-function sim({w=390,h=844,saveData=new Map(),noSave=false,random=.95,native=false}={}){
+function sim({w=390,h=844,saveData=new Map(),noSave=false,random=.95,native=false,hash=""}={}){
   const listeners={},controls={},timers=new Map(),frames=new Map(),els={},flags={posted:[],download:[],drawn:[]};
   const listener=key=>(ev,fn)=>(listeners[key+ev]??=[]).push(fn);
   const emit=(key,event={})=>{assert.ok(listeners[key],key);for(const fn of listeners[key])fn(event)};
@@ -60,7 +60,7 @@ function sim({w=390,h=844,saveData=new Map(),noSave=false,random=.95,native=fals
     querySelectorAll(q){assert.ok(queryLists[q],'unhandled selector '+q);return queryLists[q]}
   };
   const sandbox={
-    console,performance:clock,document:doc,innerWidth:w,innerHeight:h,devicePixelRatio:2,addEventListener:listener('window'),Blob,URL,File,
+    console,location:{hash},performance:clock,document:doc,innerWidth:w,innerHeight:h,devicePixelRatio:2,addEventListener:listener('window'),Blob,URL,File,
     navigator:native?{share:async data=>{flags.posted.push(data.files[0].name)},canShare:()=>true}:{},
     Image:class {complete=true;naturalWidth=420;naturalHeight=425;set src(s){imageURL(s);this.url=s;if(this.onload)queueMicrotask(this.onload)}get src(){return this.url}},
     matchMedia:q=>({matches:q.includes('aspect-ratio')&&w<=h}),
@@ -117,8 +117,8 @@ test('all five locked practice venues: poses, menus, replay, no bank or unlocks'
   for(let i=1;i<6;i++){
     click('map');assert.match(els.popup.innerHTML,/Heist map/);click('practice:'+i);
     assert.equal(snap().game.practice,true);assert.equal(snap().game.level,i);
-    assert.equal(els.ribbon.textContent,'Practice');
-    assert.equal(queryLists['#chef img'][2].src,'art/c'+i+'-2.webp');
+    assert.equal(els.ribbon.textContent,snap().game.venue.chef+' · Practice');
+    assert.equal(queryLists['#chef img'][2].src.split('?')[0],'art/c'+i+'-2.webp');
     hold(900);step(31000);assert.match(els.popup.innerHTML,/PRACTICE/);
     assert.equal(snap().save.pending,null);assert.equal(snap().save.bank,0);
     assert.equal(snap().save.foods.length,0);assert.equal(snap().save.wins,0);
@@ -129,7 +129,7 @@ test('all five locked practice venues: poses, menus, replay, no bank or unlocks'
 test('pending offer survives reload, cash out exactly once with hideout boost',()=>{
   const saveData=storeFrom({den:2,bank:55});let app=sim({saveData});
   app.click('play');app.hold(2750);app.step(31000);assert.equal(app.snap().save.pending.score,280);
-  app=sim({saveData});assert.equal(app.snap().panel,'offer');app.emit('popupcancel',{preventDefault:noop});
+  app=sim({saveData,hash:'#map'});assert.equal(app.snap().panel,'offer');app.emit('popupcancel',{preventDefault:noop});
   assert.equal(app.snap().panel,'offer');app.click('cash');app.click('cash',true);assert.equal(app.snap().save.bank,363);
   app=sim({saveData});assert.equal(app.snap().mode,'home');assert.equal(app.snap().save.bank,363);assert.equal(app.snap().save.best,308);
 });
@@ -138,7 +138,7 @@ test('double or nothing success pays double plus loot while failure never spends
     const {click,hold,snap,step,els}=sim({saveData:storeFrom({bank:55})});
     click('play');hold(2750);step(31000);click('risk');assert.equal(snap().game.stake,280);
     assert.equal(snap().save.pending,null);assert.equal(els.ribbon.textContent,'Double · 0/3');
-    if(kind==='quit'){click('pause');click('home')}
+    if(kind==='quit'){click('pause');assert.doesNotMatch(els.popup.innerHTML,/Switch chef/);click('home')}
     else if(kind==='busted'){hold(3300);step(700);await flush();assert.match(els.poster['aria-label'],/Haul \$280/)}
     else if(kind==='short'){hold(580);step(31000);assert.match(els.popup.innerHTML,/Too slow/)}
     else {
@@ -196,3 +196,57 @@ test('slow display honors real holds, bonus window and full round duration',()=>
   }
   global.slowStep=20
 })
+
+test('the map, all six chefs and the three turn cues agree on every level',()=>{
+  const a=sim({hash:'#map',saveData:storeFrom({lifetime:105000,bank:1234})});
+  const chefs=['Ruby','Sunny','Gia','Nia','Rei','Vesper'];
+  const sprites=new Set();
+  assert.equal(a.snap().panel,'locations wide');
+  const map=a.els.popup.innerHTML;
+  for(const [id,chef] of chefs.entries()){
+    assert.ok(map.includes('class="chef-name">'+chef+'</b>'));
+    a.click('mapplay:'+id);
+    const venue=a.snap().game.venue;
+    assert.equal(venue.chef,chef);
+    assert.equal(a.els.ribbon.textContent,chef);
+    assert.equal(a.els.board['aria-label'],venue.name+' with Chef '+chef);
+    for(const [pose,img] of a.queryLists['#chef img'].entries()){
+      const p=img.src.split('?')[0];
+      assert.equal(p,'art/'+(id?'c'+id+'-':'chef')+pose+'.webp');
+      if(pose===2)assert.ok(map.includes('src="'+img.src+'"'));
+      const bytes=fs.readFileSync(path.join(base,p));
+      assert.equal(bytes.toString('ascii',8,12),'WEBP');
+      sprites.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
+    }
+    assert.equal(a.els.board.dataset.phase,'away');
+    a.hold(600);
+    a.until(s=>s.game.phase==='turn');
+    assert.equal(a.els.board.dataset.phase,'turn');
+    a.until(s=>s.game.phase==='watch');
+    assert.equal(a.els.board.dataset.phase,'watch');
+    a.click('pause');a.click('map');
+  }
+  assert.equal(sprites.size,18);
+  assert.equal(a.snap().save.bank,1234);
+});
+
+test('switch chef keeps a paused run intact until a new chef is chosen',()=>{
+  const a=sim();
+  a.click('play');a.hold(670);a.click('pause');a.click('map');
+  const previous=a.snap().game,time=previous.time;
+  a.step(10000);a.click('close');
+  assert.equal(a.snap().mode,'play');
+  assert.equal(a.snap().game,previous);
+  assert.equal(previous.time,time);
+  assert.equal(previous.score,20);
+  a.click('pause');a.click('map');a.click('practice:5');
+  assert.equal(a.snap().game.venue.chef,'Vesper');
+  assert.equal(a.snap().game.score,0);
+  assert.equal(a.els.ribbon.textContent,'Vesper · Practice');
+  assert.equal(a.snap().save.level,0);
+  a.hold(4000);a.step(700);
+  assert.equal(a.snap().panel,'result busted');
+  a.click('map');a.click('mapplay:0');
+  assert.equal(a.els.ribbon.textContent,'Ruby');
+  assert.equal(a.snap().game.practice,false);
+});

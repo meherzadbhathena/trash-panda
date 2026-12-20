@@ -87,12 +87,14 @@ function showHelp(){
     '</div><p class="hint">Survive 30 seconds to bank your haul or risk it for double. Touch, mouse or Space.</p>'+button('play','Play'))
 }
 function showMap(){
-  openPanel('locations wide','Heist map','<p class="hint"><b>'+money(save.lifetime)+'</b> earned all time. Practice runs give no rewards.</p><div class="venues">'+
+  const intro=mode==='pause'?'Picking a chef ends this run. Close to resume.':'<b>'+money(save.lifetime)+'</b> earned all time. Practice runs give no rewards.'
+  openPanel('locations wide','Heist map','<p class="hint">'+intro+'</p><div class="venues">'+
     venues.map((v,i)=>{
       const locked=v.need>save.lifetime
       const mark=locked?icon('lock')+' '+money(v.need):i===save.level?'Selected':'Unlocked'
       return button((locked?'practice:':'mapplay:')+i,
-        '<span class="scenery">'+art(placeSrc(i))+art(cookSrc(i,2),'','map-cook')+'<em>'+mark+'</em></span><strong>'+v.name+'</strong><small>'+v.tier+' · '+v.rate+'× loot</small><span class="trait">'+v.trait+'</span><b class="choose">'+(locked?'Practice':'Play')+'</b>',
+        '<span class="scenery">'+art(placeSrc(i))+art(cookSrc(i,2),'','map-cook')+
+        '<b class="chef-name">'+v.chef+'</b><em>'+mark+'</em></span><strong>'+v.name+'</strong><small>'+v.tier+' · '+v.rate+'× loot</small><span class="trait">'+v.trait+'</span><b class="choose">'+(locked?'Practice':'Play')+'</b>',
         'venue '+(locked?'locked':i===save.level?'chosen':''))}).join('')+'</div><p class="tiny">Spending coins never locks a location.</p>')
 }
 const bankLine=()=>'<div class="balance">'+icon('cash')+money(save.bank)+'</div>'
@@ -144,9 +146,10 @@ function pause(){
   mode='pause';endGesture();game.release(true);pull=null
   cancelAnimationFrame(raf);render()
   openPanel('pause-menu','Paused',
-    '<p>'+game.venue.name+(game.practice?' · Practice':'')+'</p><p class="pause-score">'+icon('cash')+money(game.score)+' &nbsp; '+icon('clock')+Math.ceil(game.time)+'s</p>'+
+    '<p>'+game.venue.chef+' · '+game.venue.name+(game.practice?' · Practice':'')+'</p><p class="pause-score">'+icon('cash')+money(game.score)+' &nbsp; '+icon('clock')+Math.ceil(game.time)+'s</p>'+
     (game.stake?'<p class="hint">Leaving forfeits your '+money(game.stake)+' haul.</p>':'')+
-    button('resume','Resume')+'<div class="foot">'+button('home','End run','link')+button('sound','','orb')+'</div>')
+    button('resume','Resume')+(game.stake?'':button('map','Switch chef','link switch-chef'))+
+    '<div class="foot">'+button('home','End run','link')+button('sound','','orb')+'</div>')
 }
 function resume(){
   if(mode!=='pause')return
@@ -163,7 +166,7 @@ function start(level=save.level,practice=false,stake=0){
   if(!practice){save.level=level;store()}
   game=new Heist(onGame,{level,practice,stake})
   backdrop(level)
-  board.setAttribute('aria-label',game.venue.name)
+  board.setAttribute('aria-label',game.venue.name+' with Chef '+game.venue.chef)
   for(const [i,img] of all('#chef img').entries())img.src=cookSrc(level,i)
   for(let i=0;i<4;i++)preload(portraitSrc(save.hero,i))
   sound('start')
@@ -296,7 +299,7 @@ function end({reason,evidence}){
   },caught?460:160)
 }
 function replay(){
-  return button('again','Play again')+'<div class="result-links">'+button('home','Main menu','link')+button('map','Heist map','link')+'</div>'
+  return button('again','Play again')+'<div class="result-links">'+button('home','Main menu','link')+button('map','Switch chef','link')+'</div>'
 }
 function showBusted(evidence){
   const id=evidence??game.food[0]
@@ -308,7 +311,7 @@ function showBusted(evidence){
   const note=game.practice?'Practice · No coins at stake':lost?'Lost '+money(lost)+' · Bank safe at '+money(save.bank):'Wait for green. Let go on yellow.'
   openPanel('result busted','Busted!',
     '<canvas id="poster" width="1320" height="800"></canvas><p class="poster-note">'+note+'</p>'+
-    button('again','Play again')+'<div class="result-links">'+button('home','Main menu','link')+
+    button('again','Play again')+'<div class="result-links">'+button('home','Main menu','link')+button('map','Chefs','link')+
     button('share','Share poster','link','disabled')+'</div>',false)
   const canvas=$('poster'),share=dialog.querySelector('[data-do="share"]')
   Wanted.paint(canvas,data).then(()=>{share.disabled=false}).catch(()=>{
@@ -459,8 +462,8 @@ function render(){
   changing(heat,game.fever?'Fever '+(Math.ceil(game.remaining*10)/10).toFixed(1)+'s':'Fever')
   pips.forEach((el,i)=>el.classList.toggle('hot',game.fever||i<game.charge))
   const ribbon=$('ribbon')
-  if(ribbon.hidden!==(!game.practice&&!game.stake))ribbon.hidden=!game.practice&&!game.stake
-  if(!ribbon.hidden)changing(ribbon,game.practice?'Practice':'Double · '+Math.min(3,game.grabs)+'/3')
+  if(ribbon.hidden)ribbon.hidden=false
+  changing(ribbon,game.stake?'Double · '+Math.min(3,game.grabs)+'/3':game.venue.chef+(game.practice?' · Practice':''))
   let label='Hold to reach',hint='Release to steal. Stay still on red!'
   if(game.over){label=red?'Busted!':'Time’s up!';hint=''}
   else if(game.fever){label=game.down?'Fever sweep!':'Hold for Fever!';hint='Keep holding for unlimited steals!'}
@@ -585,4 +588,7 @@ document.addEventListener('visibilitychange',()=>{
 })
 syncSettings()
 if(save.pending)showOffer()
-else if(volatileSave)toast('Storage off · Progress lasts for this visit.')
+else {
+  if(window.location?.hash==='#map')showMap()
+  if(volatileSave)toast('Storage off · Progress lasts for this visit.')
+}
