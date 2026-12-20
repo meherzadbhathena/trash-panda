@@ -1,8 +1,26 @@
 # Trash Panda 2
 
+<p align="center">
+  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./art/logo.webp" width="39%" align="middle" alt="Play Trash Panda 2"></a>
+  &nbsp;&nbsp;
+  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./art/mascot.webp" width="31%" align="middle" alt="Bandit pops out of a trash can with a stolen cheeseburger"></a>
+</p>
+
+<p align="center"><strong><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Play Trash Panda 2</a></strong></p>
+
 Steal a snack, dodge the chef, and decide whether to risk your haul in a second heist. Play on a touchscreen or with a mouse or keyboard.
 
-[Play the live game](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site)
+## Heist locations
+
+<p align="center">
+  <img src="./art/yard.webp" width="32%" alt="Backyard BBQ under string lights" title="Backyard BBQ">
+  <img src="./art/level1.webp" width="32%" alt="Beach Party at sunset" title="Beach Party">
+  <img src="./art/level2.webp" width="32%" alt="Pizza Restaurant with a glowing brick oven" title="Pizza Restaurant">
+  <br>
+  <img src="./art/level3.webp" width="32%" alt="Luxury Yacht overlooking the marina" title="Luxury Yacht">
+  <img src="./art/level4.webp" width="32%" alt="Five-Star Restaurant lit by chandeliers" title="Five-Star Restaurant">
+  <img src="./art/level5.webp" width="32%" alt="Casino Buffet beneath neon lights" title="Casino Buffet">
+</p>
 
 ## Run locally
 
