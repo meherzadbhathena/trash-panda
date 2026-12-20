@@ -20,25 +20,6 @@ Sunny’s back is turned. The watermelon is an easy $30, but the pineapple coole
 
 Time that first steal in the pink zone and Sunny’s $210 cooler pays **$840**. Land three perfect steals to trigger five seconds of **Fever**. Keep holding and sweep the table.
 
-## Who’s guarding dinner?
-
-<p align="center">
-  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map"><img src="./promo/meet-the-chefs.webp" width="88%" alt="Pick a chef on the heist map. Ruby at the barbecue, Sunny at the beach, Gia tossing pizza dough, Nia aboard the yacht, Rei serving dessert and Vesper at the casino."></a>
-</p>
-
-| Chef | Heist | What to watch for |
-| --- | --- | --- |
-| **Ruby** | Backyard BBQ | Her long warning gives you time to reach the lobster. |
-| **Sunny** | Beach Party | When the dog distracts her, squeeze in another steal. |
-| **Gia** | Pizza Restaurant | She turns fast. Take the slice while you can. |
-| **Nia** | Luxury Yacht | She fakes you out. Wait for green before reaching again. |
-| **Rei** | Five-Star Restaurant | Her warning is short. Be ready to let go. |
-| **Vesper** | Casino Buffet | Her timing changes every round. The loot pays **5×**. |
-
-[Open the heist map](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map) to play an unlocked venue or try a locked one in **Practice**. Only regular runs earn coins and unlocks.
-
-Survive 30 seconds and you have a choice. **Cash out** or risk the whole haul in **Double or Nothing**. Steal at least three snacks and survive a faster second round to double your first haul and keep the extras.
-
 ## Pick your accomplice
 
 <table>
