@@ -7,7 +7,7 @@ const gear=[
 ]
 const crew=[{name:'Bandit',price:0},{name:'Cinnamon',price:1000},{name:'Frost',price:4500}]
 const dens=[{name:'Cardboard fort',cost:0},{name:'Treehouse',cost:500},{name:'Clubhouse',cost:3500},{name:'Treetop palace',cost:12000}]
-const storage='trashpanda-save-2'
+const storage='trashpanda-save-6'
 const natural=n=>Number.isSafeInteger(n)&&n>0?n:0
 const cleanIDs=(list,valid)=>Array.isArray(list)?[...new Set(list.filter(valid))]:[]
 function today(now=new Date()){
@@ -23,7 +23,7 @@ function dailyGoals(day){
 }
 function readSave(){
   let data={}
-  try{data=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('trashpanda-save-1')||'{}')||{}}catch{}
+  try{data=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('trashpanda-save-5')||localStorage.getItem('trashpanda-save-4')||localStorage.getItem('trashpanda-save-3')||localStorage.getItem('trashpanda-save-2')||localStorage.getItem('trashpanda-save-1')||'{}')||{}}catch{}
   const s={
     best:natural(data.best),sound:data.sound!==false,bank:natural(data.bank),
     lifetime:natural(data.lifetime),level:natural(data.level),hero:natural(data.hero),
@@ -31,7 +31,18 @@ function readSave(){
     hats:cleanIDs(data.hats,id=>gear.some(x=>x.price&&x.id===id)),
     den:Math.min(3,natural(data.den)),foods:cleanIDs(data.foods,n=>Number.isInteger(n)&&!!foods[n]),
     day:data.day,daily:data.daily||{},claimed:data.claimed||[],wins:natural(data.wins),
-    pending:null
+    rewards:data.rewards||{},marketBest:natural(data.marketBest),marketRuns:natural(data.marketRuns),
+    challengeDay:natural(data.challengeDay),challengeBest:natural(data.challengeBest),
+    music:data.music!==false,voice:data.voice===true,
+    room:data.room||{},gags:cleanIDs(data.gags,n=>Number.isInteger(n)&&n>=0&&n<6),
+    city:Array.from({length:7},(_,i)=>natural(data.city?.[i])),
+    dashBest:natural(data.dashBest),dashPerfect:natural(data.dashPerfect),bins:natural(data.bins),
+    duels:Array.from({length:6},(_,i)=>natural(data.duels?.[i])),roofCache:data.roofCache===true,
+    partner:data.partner||{},festival:data.festival||{},endlessBest:natural(data.endlessBest),wavesBest:natural(data.wavesBest),
+    biteLevel:Math.min(5,natural(data.biteLevel)),
+    biteBest:Array.from({length:6},(_,i)=>natural(data.biteBest?.[i])),
+    biteCakes:natural(data.biteCakes),biteTables:natural(data.biteTables),
+    route:null,pending:null
   }
   if(!venues[s.level]||venues[s.level].need>s.lifetime)s.level=0
   if(!s.characters.includes(s.hero))s.hero=0
@@ -41,6 +52,11 @@ function readSave(){
     s.pending={level:p.level,score:p.score,grabs:natural(p.grabs),perfects:natural(p.perfects)}
   }
   if(!Array.isArray(s.claimed)||typeof s.daily!=='object')s.day=-1
+  const r=data.route
+  if(!s.pending&&r&&[1,2].includes(r.stage)&&natural(r.pot)&&[1,2,3,4].includes(r.middle)
+    && Array.isArray(r.cards)&&r.cards.length===3&&r.cards.every(k=>Object.hasOwn(boosts,k))){
+    s.route={stage:r.stage,middle:r.middle,pot:r.pot,cards:r.cards,grabs:natural(r.grabs),perfects:natural(r.perfects),gems:natural(r.gems)}
+  }
   return s
 }
 const save=readSave()
@@ -67,6 +83,7 @@ function claimGoal(i){
   save.claimed.push(g.key);award(g.pay);store();return g.pay
 }
 function recordGrab(d){
+  Festival.progress('grab',d)
   if(!save.foods.includes(d.food))save.foods.push(d.food)
   addStat('snacks')
   if(d.perfect)addStat('perfects')

@@ -1,0 +1,56 @@
+/* Sidekick selection */
+dialog.cp-team.wide{width:min(94vw,27em);padding:.96em clamp(10px,3vw,1em) 1.06em;background:radial-gradient(ellipse 120% 110% at 48% -10%,#774fc4,#343486 65%,#21194e)}
+.cp-team h2{font-size:clamp(23px,min(6.85vw,4.6vh),42px);margin:0 0 .3em;transform:none}
+.cp-funds{display:flex;align-items:center;justify-content:center;gap:.85em;color:#e1eaff;font-size:max(14px,.9em);margin-bottom:.55em}
+.cp-funds .balance{font-size:1em}
+.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52em}
+.cp-pal{display:flex;flex-direction:column;align-items:stretch;position:relative;isolation:isolate;border:2px solid #181035;border-radius:1.25em;padding:.25em .38em .54em;background:linear-gradient(#5947a1,#2b205d 69%,#282263);box-shadow:inset 0 2px #aaa4ec88,0 2px #100d31}
+.cp-pal:has(.cp-on){border-color:#99ffe1;box-shadow:inset 0 0 0 2px #105c78,0 2px 0 #130e35,0 0 .65em #40ffe444}
+.cp-stage{position:relative;height:clamp(4em,12.2vh,6.8em);margin-bottom:.1em}
+.cp-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse closest-side,var(--cp-glow),transparent);opacity:.6;z-index:-1}
+.cp-portrait{display:block;height:100%;width:100%;overflow:visible;filter:drop-shadow(0 3px 1px #1b103c77);animation:cp-float 3s ease-in-out infinite;transform-origin:50% 85%}
+.cp-zip{animation-delay:-1.5s}
+.cp-maple{animation-delay:-.7s}
+.cp-echo{animation-delay:-2.4s}
+.cp-eyes{transform-box:fill-box;transform-origin:center;animation:cp-blink 5s infinite}
+.cp-zip .cp-eyes,.cp-echo .cp-eyes{animation-delay:-2.2s}
+.cp-name{font-size:max(13px,.8em);color:#ded9fa;line-height:1.08}
+.cp-name b{font-size:1.3em;color:#ffec8b;text-shadow:0 2px 0 #23103f}
+.cp-power{display:grid;place-items:center;min-height:2.35em;margin:.23em auto .38em;max-width:12.2em;color:white;font-size:max(13px,.8em);line-height:1.16;text-wrap:balance;flex-grow:1}
+.cp-on{position:absolute;top:.44em;left:.44em;border-radius:2em;font-size:max(11px,.66em);color:#093d46;background:#94ffe1;box-shadow:0 2px #102243;padding:.25em .6em}
+.cp-hire{background:linear-gradient(#fff58d,#ffc332 60%,#ff9b20);color:#361947;text-shadow:0 1px #ffefb8;border-radius:2em;box-shadow:inset 0 2px #fffbd9,inset 0 -3px #db6611,0 2px 0 #110731;border:2px solid #1c0d32;font-weight:1000;font-size:max(13px,.84em);min-height:42px;line-height:1.05;padding:.36em .08em .45em}
+.cp-hire[aria-pressed=true]{background:linear-gradient(#aaffe0,#3ae1c6);box-shadow:inset 0 2px #fff,inset 0 -3px #1592a0,0 2px 0 #110731;text-shadow:0 1px #bafbe2}
+.cp-hire:focus-visible{outline:3px solid white;outline-offset:1px}
+.cp-hire:active{transform:translateY(2px)}
+.cp-team .tiny{font-size:max(13px,.74em);line-height:1.24;margin:.72em auto 0;max-width:39em;text-wrap:pretty}
+@media(min-width:780px),(orientation:landscape) and (min-width:640px){
+  dialog.cp-team.wide{width:min(94vw,45em)}
+  .cp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cp-stage{height:clamp(4.3em,17vh,8.3em)}
+}
+@media(max-height:470px){
+  dialog.cp-team.wide{padding:.62em .76em .75em}
+  .cp-funds{margin-bottom:.35em}
+  .cp-stage{height:4em}
+  .cp-team h2{margin-bottom:.12em}
+}
+@media(max-width:360px){
+  .cp-grid{gap:.42em}
+  .cp-pal{padding-inline:.24em}
+}
+/* Beside the raccoon, outside the reach path. */
+#partner{position:absolute;z-index:2;pointer-events:none;left:12%;top:85.25%;width:min(12vw,14vh);aspect-ratio:1;transform:translate(-50%,-50%);transition:filter .18s ease-out,opacity .18s ease}
+#partner[data-mood=watch]{filter:saturate(.55);opacity:.77}
+#partner[data-mood=watch] .cp-portrait{animation:none;transform:rotate(-10deg) translateY(6%) scale(.91)}
+#partner[data-mood=turn] .cp-portrait{animation:none;transform:rotate(7deg) scale(1.08)}
+#partner[data-mood=perfect],#partner[data-mood=fever]{filter:drop-shadow(0 0 6px #ffec72)}
+#partner[data-mood=perfect] .cp-portrait,#partner[data-mood=fever] .cp-portrait{animation:cp-cheer .5s ease-in-out alternate infinite}
+@media(max-aspect-ratio:1/1){
+  #partner{left:8%;top:74%;width:min(15vw,8.6vh)}
+}
+@keyframes cp-float{0%,100%{transform:rotate(-2deg) translateY(1%)}50%{transform:rotate(2deg) translateY(-4%)}}
+@keyframes cp-cheer{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-6%)}}
+@keyframes cp-blink{0%,57%,60%,100%{scale:1 1}58.5%{scale:1 .07}}
+@media(prefers-reduced-motion:reduce){
+  .cp-portrait,.cp-eyes,#partner .cp-portrait{animation:none!important;transform:none!important}
+}

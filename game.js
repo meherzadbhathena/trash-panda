@@ -28,19 +28,22 @@ function syncSettings(){
   resetDaily()
   $('best').querySelector('strong').textContent=compact(save.best)
   $('wallet').querySelector('strong').textContent=compact(save.bank)
-  $('daily').classList.toggle('new',dailyGoals(save.day).some(canCollect))
-  $('place').querySelector('span').textContent=venues[save.level].name
+  $('daily').classList.toggle('new',Rewards.hasPrize())
+  $('carnival').classList.toggle('ready',Festival.ready())
+  $('pal-icon').innerHTML=Crew.badge()
   SFX.setEnabled(save.sound)
+  SFX.music(save.music)
+  City.update()
   for(const b of all('[data-do="sound"]')){
     b.innerHTML=icon(save.sound?'speaker':'muted')
     b.setAttribute('aria-label',save.sound?'Mute sound':'Turn sound on')
   }
   hatImg.hidden=!save.hat
   if(save.hat){hatImg.dataset.hat=save.hat;hatImg.src='art/'+save.hat+'.webp'}
-  if(mode==='home')backdrop(save.level)
+  if(mode==='home')backdrop(-1)
 }
 function backdrop(level){
-  $('yard').style.backgroundImage='url("'+placeSrc(level)+'")'
+  $('yard').style.backgroundImage='url("'+(level===-1?'art/roofs.webp':level===-2?'art/night.webp':placeSrc(level))+'")'
   $('stage').dataset.place=level
 }
 for(let i=0;i<25;i++){
@@ -50,6 +53,7 @@ for(let i=0;i<25;i++){
 }
 function setMode(next){
   mode=next
+  SFX.scene(next==='sprint'?'result':next)
   const title=mode==='home'
   board.hidden=title
   for(const el of [home,$('stats'),$('actions')])el.hidden=!title
@@ -63,6 +67,7 @@ function closePanel(){
 function openPanel(id,title,content,close=true,retain=false){
   const y=retain?dialog.scrollTop:0
   panel=id
+  if(mode==='result')SFX.scene('result')
   dialog.className=id
   dialog.innerHTML=(close?button('close',icon('cross'),'orb close','aria-label="Close"'):'')+'<h2 id="heading">'+title+'</h2>'+content+'<div id="message" role="status"></div>'
   if(!dialog.open)dialog.showModal()
@@ -79,12 +84,22 @@ function toast(msg){
 }
 function showHelp(){
   const row=(ico,title,text)=>'<div><i>'+icon(ico)+'</i><p><b>'+title+'</b> '+text+'</p></div>'
+  const opt=(act,label,value)=>button(act,label+' '+(value?'on':'off'),'tune','aria-pressed="'+value+'"')
   openPanel('help','How to play','<div class="steps">'+
-    row('paw','Hold to reach.','Release when a plate glows to take that snack. Hold longer for a bigger prize.')+
-    row('alert','Let go on yellow.','Chain steals for up to 5×. Release in the pink end of the bar for a perfect steal worth twice as much.')+
-    row('watch','Freeze on red.','Keep your paw hidden until the chef turns away. Watch for fake-outs!')+
-    row('cash','Get 3 perfects.','Hold through Fever to grab nonstop for 5 seconds. Look for the $1,000 golden burger.')+
-    '</div><p class="hint">Survive 30 seconds to bank your haul or risk it for double. Touch, mouse or Space.</p>'+button('play','Play'))
+    row('paw','One More Bite.','Hold any dish for a bite, a meal or the whole platter. Bigger steals take longer to bring back. Yellow means let go!')+
+    row('clock','Get out in 24 seconds.','After three steals, tap the dumpster to keep your haul. Stay for the birthday cake and you could even steal the table.')+
+    row('watch','Dodge once.','When caught, swipe down. Flick up while holding to distract the chef once per round. Visit different dishes to avoid traps. Tap Bandit to steady the stack.')+
+    '<p class="tiny">Keyboard · Hold 1, 2 or 3 to steal. ↑ distracts, ↓ dodges, Space steadies and Enter escapes.</p>'+
+    '<h3>Other modes</h3>'+
+    row('paw','Hold to reach.','Let go when a plate glows. Hold longer to reach bigger prizes. A sparkling can hides a surprise.')+
+    row('alert','Release on yellow.','Chain steals up to 5×. Release in the pink for double. Three perfect steals start Fever. Hold to sweep!')+
+    row('watch','Freeze on red.','Wait for green. Make your quota and survive the clock. Your shield blocks one catch in Great Escape.')+
+    row('cup','Endless.','Meet the quota and survive 15 seconds. Clear a wave to bank the loot and earn a $250 bonus. Retire between waves to post a score.')+
+    row('clock','Great Escape.','Swipe sideways or tap a lane. Swipe down under tables. Three hits and you lose your haul!')+
+    '</div><p class="tiny">Keyboard · Hold Space to steal. Use Left and Right to dodge and Down to slide. Esc pauses.</p>'+
+    '<div class="tunes">'+opt('music','Music',save.music)+('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window?opt('voice','Chef voices',save.voice):'')+'</div>'+
+    (!save.sound?'<p class="tiny">Sound is muted. Use the speaker on the main menu to turn it on.</p>':'')+
+    button('bite','Play heist')+button('install','Install on phone','link practice-link'),true,panel==='help')
 }
 function showMap(){
   const intro=mode==='pause'?'Picking a chef ends this run. Close to resume.':'<b>'+money(save.lifetime)+'</b> earned all time. Practice runs give no rewards.'
@@ -107,9 +122,9 @@ function showShop(tab=shopTab,retain=false){
     const hat=hats?item.id:save.hat,hero=hats?save.hero:i
     const pay=owned?(worn?'Wearing':'Equip'):item.price?icon('cash')+money(item.price):icon('cup')+money(item.need)+' best'
     const pic=art(portraitSrc(hero,0))+(hat?'<img class="hat" data-hat="'+hat+'" src="art/'+hat+'.webp" alt="">':'')
-    return button('buy:'+i,'<span class="preview wearer">'+pic+'</span><b>'+item.name+'</b><span class="need">'+pay+'</span>','choice','aria-pressed="'+worn+'"')
+    return button('buy:'+i,'<span class="preview wearer">'+pic+'</span><b>'+item.name+'</b>'+(hats?'':'<small class="ability">'+['Classic timing','10% faster reach','0.14s more warning'][i]+'</small>')+'<span class="need">'+pay+'</span>','choice','aria-pressed="'+worn+'"')
   }).join('')
-  openPanel('shop wide','Shop',bankLine()+'<div class="tabs">'+tabs+'</div><div class="choices '+(hats?'hats':'heroes')+'">'+choices+'</div><p class="tiny">Tap to buy and equip. Trophy hats unlock with your best haul.</p>',true,retain)
+  openPanel('shop wide','Shop',bankLine()+'<div class="tabs">'+tabs+'</div><div class="choices '+(hats?'hats':'heroes')+'">'+choices+'</div><p class="tiny">Tap to buy and equip. Skills apply in Great Escape, Classic and Night Market.</p>',true,retain)
 }
 function buy(i){
   const hat=shopTab==='hat',item=(hat?gear:crew)[i]
@@ -118,55 +133,54 @@ function buy(i){
   sound(owned?'tap':'unlock');showShop(shopTab,true)
   toast(item.name+(owned?' equipped':' unlocked!'))
 }
-function showDen(){
-  const i=save.den,next=dens[i+1]
-  openPanel('den','Hideout',bankLine()+'<div class="denpic">'+art('art/den'+i+'.webp')+'<span>'+dens[i].name+'</span></div>'+
-  '<p class="perk">'+(i?'+'+(i*5)+'% on every cash out':'Build your first treehouse')+'</p>'+
-  (next?'<p class="hint">'+next.name+' adds a '+((i+1)*5)+'% total bonus.</p>'+button('upgrade','Upgrade · '+money(next.cost)):'<p class="hint">Fully upgraded. The view’s worth the climb.</p>'))
-}
+function showDen(){Hideout.show(panel==='den workshop wide')}
 function showBook(){
   const entries=foods.map((name,i)=>{
     const got=save.foods.includes(i)
     const seen=venues.find(v=>v.special.includes(i)||v.mix.includes(i))
-    return '<div class="item '+(got?'found':'missing')+'">'+art(lootSrc(i))+'<strong>'+name+'</strong><small>'+(got?'Collected':seen?seen.name:'Any location')+'</small></div>'
+    return '<div class="item '+(got?'found':'missing')+'">'+art(lootSrc(i))+'<strong>'+name+'</strong><small>'+(got?'Collected':seen?seen.name:i>=25?'Night Market':'Any location')+'</small></div>'
   })
-  openPanel('book wide','Food book','<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
+  openPanel('book wide','Food book',button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
 }
-function showDaily(){
-  resetDaily()
-  const list=dailyGoals(save.day).map((g,i)=>{
-    const count=countGoal(g),done=save.claimed.includes(g.key)
-    return '<div class="quest">'+art('art/'+g.img+'.webp')+'<div><strong>'+g.title+'</strong><small>'+count+' / '+g.goal+'</small><progress value="'+count+'" max="'+g.goal+'"></progress></div>'+
-      button('claim:'+i,done?'Paid':(canCollect(g)?'Claim ':'')+money(g.pay),'claim',canCollect(g)?'':'disabled')+'</div>'
-  }).join('')
-  openPanel('daily','Daily jobs',bankLine()+'<div class="quests">'+list+'</div><p class="tiny">New challenges at local midnight. Claim rewards before they reset.</p>')
-}
+function showDaily(){Rewards.show()}
 function pause(){
   if(mode!=='play')return
-  mode='pause';endGesture();game.release(true);pull=null
+  mode='pause';SFX.scene('pause');Chefs.stop();endGesture();game.release(true);pull=null
   cancelAnimationFrame(raf);render()
   openPanel('pause-menu','Paused',
-    '<p>'+game.venue.chef+' · '+game.venue.name+(game.practice?' · Practice':'')+'</p><p class="pause-score">'+icon('cash')+money(game.score)+' &nbsp; '+icon('clock')+Math.ceil(game.time)+'s</p>'+
-    (game.stake?'<p class="hint">Leaving forfeits your '+money(game.stake)+' haul.</p>':'')+
-    button('resume','Resume')+(game.stake?'':button('map','Switch chef','link switch-chef'))+
+    '<p>'+game.venue.chef+' · '+(game.night?'Night Market':game.venue.name)+(game.practice?' · Practice':'')+'</p><p class="pause-score">'+icon('cash')+money(game.score+game.pot)+' &nbsp; '+icon('clock')+Math.ceil(game.time)+'s</p>'+
+    '<p class="tiny">'+Chefs.guide[game.level]+'</p>'+
+    (game.partnerName?'<p class="tiny">'+Crew.summary(game)+'</p>':'')+
+    (game.endless?'<p class="hint">Wave '+game.wave+' · Steal '+game.goal+' snacks and survive. Earlier waves are banked. Leaving ends this run.</p>':game.city?'<p class="hint">Get '+game.goal+' steals and survive, then escape the chase. Steal the plate with the mystery can for a surprise.</p>':game.night||game.daily?runBrief(game):game.stake?'<p class="hint">Leaving forfeits your '+money(game.stake)+' haul.</p>':'')+
+    button('resume','Resume')+(game.stake||game.night||game.daily||game.city||game.endless?'':button('map','Switch chef','link switch-chef'))+
     '<div class="foot">'+button('home','End run','link')+button('sound','','orb')+'</div>')
 }
 function resume(){
   if(mode!=='pause')return
-  closePanel();mode='play';lastFrame=performance.now();frame()
+  closePanel();mode='play';SFX.scene('play');lastFrame=performance.now();frame()
 }
 function leave(){
   closePanel();endGesture();clearTimeout(resultTimer);cancelAnimationFrame(raf)
-  setMode('home');game=null;syncSettings()
+  Bite.clear();Chefs.stop();setMode('home');game=null;syncSettings()
 }
-function start(level=save.level,practice=false,stake=0){
+function start(level=save.level,practice=false,stake=0,run={}){
+  if(save.route)return showFork()
+  const special=run.kind==='endless'||run.kind==='escape'||run.kind==='night'||run.kind==='challenge'
   if(save.pending)return showOffer()
-  if(!venues[level]||(!practice&&venues[level].need>save.lifetime))return
+  if(!venues[level]||(!special&&!practice&&venues[level].need>save.lifetime))return
   closePanel();endGesture();clearTimeout(resultTimer);cancelAnimationFrame(raf)
-  if(!practice){save.level=level;store()}
-  game=new Heist(onGame,{level,practice,stake})
-  backdrop(level)
-  board.setAttribute('aria-label',game.venue.name+' with Chef '+game.venue.chef)
+  if(!practice&&!special){save.level=level;store()}
+  const perks=practice||run.kind==='challenge'?{}:{mods:Rewards.mods(),hero:save.hero}
+  const Engine=run.kind==='endless'?Endless:run.kind==='escape'?City.Escape:Heist
+  game=new Engine(onGame,{level,practice,stake,...perks,...run},run.kind==='challenge'?seededRun(run.day):Math.random)
+  game.trail=run.trail||{}
+  game.friend=run.friend
+  game.previousBest=game.friend?game.friend.score:game.daily&&save.challengeDay===game.day?save.challengeBest:0
+  board.dataset.run=game.boss?'boss':game.kind
+  backdrop(game.night?-2:level)
+  board.dataset.effect=Festival.effect()
+  Crew.init(game);initMission(game);Chefs.init(game);City.setup(game)
+  board.setAttribute('aria-label',(game.night?'Night Market':game.venue.name)+' with Chef '+game.venue.chef)
   for(const [i,img] of all('#chef img').entries())img.src=cookSrc(level,i)
   for(let i=0;i<4;i++)preload(portraitSrc(save.hero,i))
   sound('start')
@@ -182,6 +196,8 @@ function putFood(index){
   img.src=images[id].src;img.alt=foods[id]
   el.querySelector('span').textContent=money(game.price(index))
   el.classList.toggle('golden',id===24)
+  el.classList.toggle('jewel',index===game.gemPlate)
+  el.classList.toggle('has-bin',index===game.bin)
 }
 function updateSignal(phase){
   const prev=board.dataset.phase
@@ -231,7 +247,13 @@ function sparks(x,y,n=10){
   }
 }
 function onGame(event,d){
+  Crew.event(game,event,d);Chefs.event(game,event,d);City.event(event,d)
   switch(event){
+    case 'block':
+      pull=null;endGesture()
+      sound('unlock');sparks(innerWidth*.4,innerHeight*.46,16)
+      pop('Saved!',game.usedDecoy?'Decoy used':'Shield used',innerWidth*.5,innerHeight*.49)
+      break
     case 'phase':
       updateSignal(d)
       if(d==='turn')sound('warn')
@@ -241,7 +263,7 @@ function onGame(event,d){
     case 'gold':{
       putFood(d);const p=geometry.spots[d]
       sparks(p.x,p.y);sound('unlock')
-      pop('Golden!','$1,000',p.x,p.y-geometry.size*.26);break
+      pop('Golden!',money(game.price(d)),p.x,p.y-geometry.size*.26);break
     }
     case 'fever':
       sparks(innerWidth*.5,innerHeight*.45,22);sound('unlock')
@@ -254,7 +276,8 @@ function onGame(event,d){
       pull={from:point(game.reach),food:null}
       break
     case 'grab':{
-      if(!game.practice)recordGrab(d)
+      if(!game.practice){recordGrab(d);Rewards.grab(d)}
+      if(d.gem&&game.gemPlate>=0)plates[game.gemPlate].classList.add('jewel')
       const p=geometry.spots[d.index]
       pull={from:d.frenzy?p:point(game.reach),food:d.food,source:p}
       putFood(d.index)
@@ -262,8 +285,9 @@ function onGame(event,d){
       plate.classList.remove('refill');void plate.offsetWidth;plate.classList.add('refill')
       sound(d.combo>1?'perfect':'bank')
       if(!d.frenzy)sound('swipe')
-      if(d.perfect||d.food===24||d.frenzy)sparks(p.x,p.y,d.frenzy?4:11)
-      pop('+'+money(d.points),d.perfect?'PERFECT · '+d.combo+'×':d.combo>1&&!d.frenzy?d.combo+'× combo!':'',p.x,p.y-geometry.size*.38)
+      if(d.perfect)Edition.pulse(p,geometry.size)
+      if(d.gem||d.perfect||d.food===24||d.frenzy)sparks(p.x,p.y,d.frenzy?4:11)
+      pop('+'+money(d.points),d.chest?'CHEST +$500':d.perfect?'PERFECT · '+d.combo+'×':d.gem?'GEM '+game.tokens+'/3':d.combo>1&&!d.frenzy?d.combo+'× combo!':'',p.x,p.y-geometry.size*.38)
       if(!reduce.matches)$('score').animate([{scale:1},{scale:1.15},{scale:1}],{duration:275})
       break
     }
@@ -272,26 +296,39 @@ function onGame(event,d){
 }
 const pick=list=>list[Math.floor(Math.random()*list.length)]
 function end({reason,evidence}){
-  mode='ending';endGesture();pull=null
+  mode='ending';endGesture();pull=null;SFX.scene('result')
   const caught=reason==='caught'
   let banked
   if(caught){
     updateSignal('watch');sound('caught')
     if(!reduce.matches)board.animate([{transform:'translateX(-5px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:95,iterations:3})
+  }else if((game.city||game.night||game.daily||game.endless)&&reason==='escaped'){
+    sound('perfect')
   }else if(reason==='escaped'){
     sound('perfect')
     if(!game.practice){
-      rememberWin(game)
+      rememberWin(game);Rewards.win('classic')
       if(game.stake||game.score===0)banked=bankWin(game.stake*2+game.score)
     }
   }
   resultTimer=setTimeout(()=>{
-    mode='result'
     if(caught){
       sound('camera')
-      if(!reduce.matches)$('flash').animate([{opacity:.86},{opacity:0}],{duration:410})
-      showBusted(evidence)
-    }else if(reason==='short'){
+      if(!reduce.matches)$('flash').animate([{opacity:.66},{opacity:0}],{duration:410})
+      Shame.bust({level:game.level,hero:save.hero,hat:save.hat,practice:game.practice,done:()=>{
+        mode='result';if(game.endless)Ladder.finish(game);else showBusted(evidence)
+      }})
+      return
+    }
+    mode='result'
+    if(game.endless)return Ladder.finish(game)
+    if(game.city){
+      if(reason==='escaped')return City.begin()
+      openPanel('result dash','Just short!',art(portraitSrc(save.hero,1),'','winner')+
+        '<p class="hint">You stole '+game.grabs+' of '+game.goal+' snacks. Try a few quick grabs from the first plate.</p>'+
+        button('again','Try again')+'<div class="result-links">'+button('home','Main menu','link')+button('chase','Chase practice','link')+'</div>',false)
+    }else if(game.night||game.daily)finishRun(reason)
+    else if(reason==='short'){
       openPanel('result','Too slow!','<p>You needed 3 steals in the second round. You got '+game.grabs+' and lost '+money(game.stake)+'.</p>'+replay(),false)
     }else if(game.practice)showPractice()
     else if(save.pending)showOffer()
@@ -303,15 +340,16 @@ function replay(){
 }
 function showBusted(evidence){
   const id=evidence??game.food[0]
-  const lost=game.stake+game.score
+  const lost=game.pot+game.stake+game.score
   const data={hero:portraitSrc(save.hero,1),hat:save.hat?'art/'+save.hat+'.webp':'',
-    food:lootSrc(id),foodName:foods[id],location:game.venue.name,haul:lost,
+    food:lootSrc(id),foodName:foods[id],location:game.night?"Night Market":game.venue.name,haul:lost,
     alias:pick(['Big Snacks','The Crumb Boss','Sir Steals-a-Lot','Sticky Paws','Bin Diesel','Captain Crunchy']),
     sentence:pick(['30 days without garbage','Six weeks on dish duty','One month of kale','A year of cold leftovers','200 hours of sweeping','Two weeks without snacks'])}
   const note=game.practice?'Practice · No coins at stake':lost?'Lost '+money(lost)+' · Bank safe at '+money(save.bank):'Wait for green. Let go on yellow.'
   openPanel('result busted','Busted!',
     '<canvas id="poster" width="1320" height="800"></canvas><p class="poster-note">'+note+'</p>'+
-    button('again','Play again')+'<div class="result-links">'+button('home','Main menu','link')+button('map','Chefs','link')+
+    (game.practice?'':'<div class="xp">'+Rewards.xpLine()+'</div>')+
+    button('again',game.city?'Retry heist':game.friend?'Rematch':game.night?'Retry market':game.daily?'Retry daily':'Play again')+'<div class="result-links">'+button('home','Main menu','link')+button('shame','Outtakes','link')+
     button('share','Share poster','link','disabled')+'</div>',false)
   const canvas=$('poster'),share=dialog.querySelector('[data-do="share"]')
   Wanted.paint(canvas,data).then(()=>{share.disabled=false}).catch(()=>{
@@ -446,7 +484,8 @@ function animateBandit(red,amber){
 }
 function render(){
   if(!game||board.hidden)return
-  changing(totalUI,money(game.score));changing(clockUI,String(Math.ceil(game.time)))
+  Chefs.render(game);City.paint(game)
+  changing(totalUI,money(game.pot+game.score));changing(clockUI,String(Math.ceil(game.time)))
   $('time').classList.toggle('urgent',game.time<=5&&!game.fever)
   const red=game.over?game.time>0:game.phase==='watch'
   const amber=game.phase==='turn'&&!game.over
@@ -463,7 +502,7 @@ function render(){
   pips.forEach((el,i)=>el.classList.toggle('hot',game.fever||i<game.charge))
   const ribbon=$('ribbon')
   if(ribbon.hidden)ribbon.hidden=false
-  changing(ribbon,game.stake?'Double · '+Math.min(3,game.grabs)+'/3':game.venue.chef+(game.practice?' · Practice':''))
+  changing(ribbon,game.city?(game.stop+1)+'/7 · '+game.venue.chef:game.night?(game.boss?'Boss':(game.stage+1)+'/3')+' · '+game.venue.chef:game.daily?'Daily · '+game.venue.chef:game.stake?'Double · '+Math.min(3,game.grabs)+'/3':game.venue.chef+(game.practice?' · Practice':''))
   let label='Hold to reach',hint='Release to steal. Stay still on red!'
   if(game.over){label=red?'Busted!':'Time’s up!';hint=''}
   else if(game.fever){label=game.down?'Fever sweep!':'Hold for Fever!';hint='Keep holding for unlimited steals!'}
@@ -479,6 +518,25 @@ function render(){
   else if(game.phase==='distract')hint='Distracted! Time for an extra steal.'
   else if(game.charge>0)hint=(3-game.charge)+' more perfect '+(game.charge===2?'steal':'steals')+' for Fever!'
   else if(game.grabs>0)hint='Release in the pink zone for a perfect!'
+  if(game.city||game.night||game.daily){
+    paintMission(game)
+    if(!game.started)hint=game.daily?boosts[game.boost][1]+' · 20 seconds':game.boss?'Perfect steals count twice. Survive!':game.stage?'Steal 4 snacks and survive!':'Let go to steal. Freeze on red!'
+    else if(!red&&!amber&&!game.down&&!game.over&&!game.fever&&game.night&&game.tokens<3&&game.phase==='away'&&!hintUntil)
+      hint='Follow the gems for a $500 chest · '+game.tokens+'/3'
+  }
+  if(game.endless){
+    paintMission(game)
+    if(!game.started)hint='Steal '+game.goal+' snacks in 15s. Release on a lit plate!'
+    else if(!game.over&&!red&&!amber&&!game.fever&&!game.down&&!hintUntil&&game.qualified)hint='Quota met! Stay hidden or risk another steal.'
+  }
+  if(game.city&&!game.over){
+    if(!game.started)hint='Release on a glowing plate. Freeze on red!'
+    else if(!red&&!amber&&!game.fever){
+      if(game.invisible)hint='Invisible · Safe for '+Math.ceil(game.remaining)+'s'
+      else if(game.down&&selected===game.bin&&selected>=0)hint='Release for a mystery can!'
+      else if(!game.down&&!hintUntil)hint=game.qualified?'Chase at zero! Risk another steal?':game.bin>=0?'Steal the can for a surprise!':'Grab '+(game.goal-game.grabs)+' more to start the chase!'
+    }
+  }
   changing(mainText,label);changing(auxText,hint)
   drawArm()
 }
@@ -520,7 +578,7 @@ function pointerEnd(e){
   release(e.type!=='pointerup')
 }
 for(const name of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(name,pointerEnd)
-document.addEventListener('contextmenu',e=>e.preventDefault())
+document.addEventListener('contextmenu',e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()})
 function space(e){return e.code==='Space'||e.key===' '}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&mode==='play'&&!e.repeat){e.preventDefault();pause();return}
@@ -529,7 +587,7 @@ document.addEventListener('keydown',e=>{
     if(!e.repeat&&activePointer===null&&!keyHeld){keyHeld=true;press()}
   }
   else if(!e.repeat && !dialog.open && mode==='home' && (space(e)||e.key==='Enter') && !e.target.closest('button')){
-    e.preventDefault();SFX.unlock();start()
+    e.preventDefault();SFX.unlock();Bite.start()
   }
 })
 document.addEventListener('keyup',e=>{if(space(e)&&keyHeld){e.preventDefault();keyHeld=false;release()}})
@@ -537,7 +595,8 @@ window.addEventListener('blur',()=>{if(mode==='play')pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()})
 dialog.addEventListener('cancel',e=>{
   e.preventDefault()
-  if(panel==='offer')return
+  if(mode==='bite-paused')return Bite.resume()
+  if(panel==='offer'||panel==='route'||panel==='wave-clear')return
   if(mode==='pause')resume()
   else if(mode==='result')leave()
   else closePanel()
@@ -548,9 +607,17 @@ document.addEventListener('click',e=>{
   SFX.unlock()
   const [act,arg]=b.dataset.do.split(':'),i=Number(arg)
   if(!['play','again','sound','mapplay','practice','buy'].includes(act))sound('tap')
+  if(Bite.action(act,i,arg)||Arena.action(act,i,arg)||Crew.action(act,i,arg)||Festival.action(act,i,arg)||Atlas.action(act,i,arg)||Ladder.action(act,i,arg)||Edition.action(act,i,arg))return
+  if(Shame.action(act,i,arg)||Hideout.action(act,i,arg)||City.action(act,i,arg,b)||Rival.action(act,i,arg)||Rewards.action(act,i))return
   switch(act){
+    case 'night':startNight();break
+    case 'trial':showTrial();break
+    case 'prizes':leave();showDaily();break
+    case 'dailyplay':startTrial();break
+    case 'bankroute':cashRoute();break
+    case 'push':advanceRoute(i);break
     case 'play':start();break
-    case 'again':start(game?.level??save.level,game?.practice||false);break
+    case 'again':if(game?.city)City.launch(game.stop);else if(game?.friend)Rival.retry(game.friend);else if(game?.night)startNight();else if(game?.daily)startTrial();else start(game?.level??save.level,game?.practice||false);break
     case 'practice':start(i,true);break
     case 'mapplay':start(i);break
     case 'map':if(mode==='result')leave();showMap();break
@@ -564,11 +631,6 @@ document.addEventListener('click',e=>{
     case 'buy':buy(i);break
     case 'book':showBook();break
     case 'daily':showDaily();break
-    case 'claim':{
-      const amount=claimGoal(i);showDaily()
-      if(amount){sound('bank');toast('Banked '+money(amount)+'!')}
-      break
-    }
     case 'den':showDen();break
     case 'upgrade':
       if(upgrade()){sound('unlock');showDen();toast('Hideout upgraded!')}
@@ -577,6 +639,10 @@ document.addEventListener('click',e=>{
     case 'cash':cashOut();break
     case 'risk':doubleOrNothing();break
     case 'share':sendPoster();break
+    case 'music':case 'voice':
+      save[act]=!save[act];store()
+      if(!save.voice)Chefs.stop()
+      showHelp();break
     case 'sound':
       save.sound=!save.sound;store();syncSettings()
       if(save.sound){SFX.unlock();sound('tap')}
@@ -584,11 +650,18 @@ document.addEventListener('click',e=>{
   }
 })
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&mode==='home'){syncSettings();if(panel==='daily')showDaily()}
+  if(!document.hidden&&mode==='home'){syncSettings();if(panel==='rewards wide')Rewards.show(true)}
 })
 syncSettings()
-if(save.pending)showOffer()
+if(save.route)showFork()
+else if(save.pending)showOffer()
 else {
+  Rival.init()
+  Edition.link()
+  if(window.location?.hash==='#daily')showTrial()
+  if(window.location?.hash==='#city')City.map()
+  if(window.location?.hash==='#chase')City.begin(true)
+  if(window.location?.hash==='#escape')City.launch()
   if(window.location?.hash==='#map')showMap()
   if(volatileSave)toast('Storage off · Progress lasts for this visit.')
 }

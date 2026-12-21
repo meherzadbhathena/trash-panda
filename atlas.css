@@ -1,0 +1,127 @@
+/* Great Escape • rooftop route */
+dialog.atlas.wide{
+  width:min(95vw,28em);padding:.78em .82em 1em;
+  background:radial-gradient(ellipse 105% 65% at 35% 0,#5b4db8,#312b76 67%,#1f1952);
+}
+.atlas h2{font-size:clamp(22px,min(6.6vw,4.2vh),37px);margin:.06em 0 .45em}
+.at-progress{
+  display:flex;align-items:center;justify-content:center;gap:.68em;flex-wrap:wrap;
+  color:#eeeaff;font-size:max(13px,.84em);line-height:1.18;margin-bottom:.58em
+}
+.at-progress b{color:#7fffe4}
+.at-progress .stars svg{width:1.32em;height:1.32em}
+.at-layout{display:grid;gap:.68em;align-items:center}
+.at-map{
+  position:relative;isolation:isolate;width:100%;aspect-ratio:10/7;min-height:208px;
+  border:3px solid #150c36;border-radius:1.16em;
+  background:linear-gradient(0deg,#170c3c45,#2a103017 80%),url(art/roofs.webp) 52% 50%/cover;
+  box-shadow:0 .16em #160e3d,inset 0 0 0 2px #ffdeaa6b,inset 0 -1em 2em #140b4d63
+}
+.at-trail{position:absolute;inset:0;width:100%;height:100%}
+.at-shadow{stroke:#1b1041;stroke-width:13;opacity:.83}
+.at-travelled,.at-dashes{stroke-width:6;stroke-dasharray:7 12}
+.at-dashes{stroke:#fff1bf}
+.at-travelled{stroke:#64ffe4;stroke-dasharray:10 9}
+.at-pin,.at-cache{
+  position:absolute;translate:-50% -50%;min-width:44px;aspect-ratio:1;
+  display:grid;place-items:center;border-radius:50%
+}
+.at-pin{
+  width:16%;--rim:#ffdc51;background:var(--rim);color:#251145;
+  box-shadow:0 0 0 3px #1c0e3a,0 .28em 0 2px #180e3d,0 .5em .55em #10062e9c,inset 0 .16em 0 #fffee6b5
+}
+.at-pin:focus-visible,.at-cache:focus-visible{z-index:2;outline-width:3px;outline-offset:5px}
+.at-window{position:absolute;inset:6%;overflow:hidden;border-radius:50%;border:2px solid #261034}
+.at-place,.at-face,.at-crown{position:absolute}
+.at-place{inset:0;height:100%;object-fit:cover;filter:brightness(.74)}
+.at-face{width:122%;left:-11%;top:1%;filter:drop-shadow(0 0 2px #fffbcd)}
+.at-crown{width:84%;left:8%;top:8%;filter:drop-shadow(0 3px 1px #29134c)}
+.at-pin b{
+  display:flex;align-items:center;justify-content:center;gap:.12em;position:absolute;
+  left:50%;bottom:-.57em;translate:-50% 0;line-height:1;
+  min-width:1.66em;min-height:1.46em;padding:.05em .3em .14em;
+  color:inherit;background:var(--rim);border:2px solid #1b103b;border-radius:1em;
+  font-size:max(13px,.85em);box-shadow:0 2px #1b103b;-webkit-text-stroke:.035em
+}
+.at-pin b .icon{width:.87em;height:.87em}
+.at-cleared{--rim:#62ffdc}
+.at-locked{--rim:#483879;color:white}
+.at-locked .at-window{filter:saturate(.46) brightness(.86)}
+.at-pin[aria-pressed=true]{z-index:1;--rim:#ffe353;color:#271037}
+.at-pin[aria-pressed=true].at-locked{--rim:#ffc45f}
+.at-pin[aria-pressed=true] b .icon{filter:drop-shadow(0 0 1px #1a0c38)}
+.at-pin[aria-pressed=true]:before{
+  content:"";position:absolute;inset:-10%;border:3px solid #fffac6;border-radius:inherit;
+  box-shadow:0 0 .6em .25em #ffbd2bde,inset 0 0 .45em #ffe22c;
+  animation:at-flash 1.6s ease-in-out infinite alternate
+}
+.at-pin[aria-pressed=true]:after{
+  content:"";position:absolute;left:37%;top:-24%;width:26%;height:20%;
+  background:#fffbd4;clip-path:polygon(0 0,100% 0,50% 100%)
+}
+.at-cache{left:13%;top:49%;width:12%}
+.at-cache img{width:87%;filter:drop-shadow(0 3px 0 #24093d) drop-shadow(0 0 4px #ffbc48);animation:at-wiggle 3s ease infinite}
+.at-cache:after{
+  content:"";position:absolute;width:36%;aspect-ratio:1;top:-2%;right:0;
+  background:#fffbe0;clip-path:polygon(50% 0,60% 37%,100% 50%,60% 61%,50% 100%,37% 61%,0 50%,37% 37%);
+  animation:at-flash 1s ease-in-out infinite alternate
+}
+@keyframes at-flash{to{scale:1.05;opacity:.74}}
+@keyframes at-wiggle{0%,74%,100%{rotate:-5deg}82%{rotate:9deg;translate:0 -6%}92%{rotate:-9deg}}
+#at-file{
+  text-align:left;line-height:1.22;border:2px solid #8477d1;border-radius:1em;
+  background:linear-gradient(140deg,#382d76,#1b1444 86%);padding:.68em .78em 1em;
+  box-shadow:inset 0 2px #c8bbff20,0 3px #140c35
+}
+.at-file-head{display:flex;align-items:center;gap:.68em}
+.at-file-head small{display:block;color:#73ffe2;font-size:max(12px,.72em);letter-spacing:.04em;text-transform:uppercase}
+.at-file-head strong{display:block;color:#ffea88;font-size:1.12em;letter-spacing:.01em;-webkit-text-stroke:.025em}
+.at-file-head div span{font-size:max(14px,.9em)}
+.at-photo{width:26%;aspect-ratio:1.28;flex:none;position:relative;overflow:hidden;border-radius:.66em;border:2px solid #161039}
+.at-photo img{position:absolute;width:100%;height:100%;object-fit:cover}
+.at-photo img+img{right:0;width:88%;height:145%;top:1%;object-fit:contain;object-position:top right;filter:drop-shadow(-2px -1px 1px #1d0c39a6)}
+#at-file p,.at-wanted{color:#e1dcff;font-size:max(14px,.85em);line-height:1.32}
+#at-file p{margin:.55em 0}
+.atlas .at-go,.at-unlock{
+  justify-content:center;align-items:center;font-size:max(17px,1.09em);
+  margin:.48em auto .1em;width:96%;min-height:max(44px,2.48em)
+}
+.at-unlock{
+  display:flex;gap:.5em;background:#171038;padding:.34em .78em;
+  font-size:max(14px,.9em);color:#eeeaff;border-radius:.8em;text-align:center
+}
+.at-unlock .icon{font-size:1.5em}
+.at-wanted{margin:.74em .2em 0}
+.at-wanted summary{cursor:pointer;min-height:1.6em;padding:.3em 0;color:#c9c2ff}
+.at-wanted p{margin:.4em 0}
+.at-wanted b{color:#8affeb}
+@media(max-width:390px){
+  dialog.atlas.wide{padding:.84em .53em .7em}
+  .at-progress{gap:.42em}
+  .at-progress .stars svg{width:1.22em;height:1.22em}
+  .at-map{aspect-ratio:1.36}
+  #at-file{padding:.65em .6em 1em}
+  .at-file-head strong{font-size:1.02em}
+}
+@media(min-width:680px) and (orientation:landscape){
+  dialog.atlas.wide{width:min(95vw,49em);max-width:95vw}
+  .at-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .at-progress{gap:1.4em}
+  .at-file-head strong{font-size:1.03em}
+  .at-map{aspect-ratio:1.38}
+}
+@media(min-width:580px) and (max-height:530px) and (orientation:landscape){
+  dialog.atlas.wide{width:min(96vw,46em);max-width:96vw;padding:.56em .83em}
+  .at-layout{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+  .atlas h2{margin:0 0 .18em}
+  .at-map{min-height:198px;aspect-ratio:1.49}
+  .at-progress{gap:.8em;margin-bottom:.43em}
+  #at-file{padding:.42em .65em .85em}
+  .at-file-head{gap:.45em}
+  .at-file-head strong{font-size:1em}
+  #at-file p{margin:.34em 0}
+  .at-wanted{margin-top:.42em}
+}
+@media(prefers-reduced-motion:reduce){
+  .at-pin[aria-pressed=true]:before,.at-cache img,.at-cache:after{animation:none}
+}

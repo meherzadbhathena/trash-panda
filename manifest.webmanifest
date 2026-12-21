@@ -1,0 +1,10 @@
+{
+ "id": "/", "name": "Trash Panda 6 · One More Bite", "short_name": "Trash Panda",
+ "description":"Steal dinner, dodge the chef and escape before the alarm.",
+ "display":"standalone", "start_url":"/", "scope":"/",
+ "background_color":"#130e35", "theme_color":"#27134d",
+ "icons":[
+  {"src":"/art/app192.png","sizes":"192x192","type":"image/png"},
+  {"src":"/art/app512.png","sizes":"512x512","type":"image/png"}
+ ]
+}

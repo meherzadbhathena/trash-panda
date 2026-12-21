@@ -1,0 +1,14 @@
+.rival-open,.rv-copy{min-height:42px;padding:.4em 1em;color:#fffbdb;background:linear-gradient(165deg,#7155c2,#49358d);border:2px solid #b9a1ff;border-radius:2em;font-size:max(14px,.89em);box-shadow:0 .2em #180f47,inset 0 2px #ffffff22}
+.trial-menu .rival-open{margin:.77em auto 0}
+.rival-send{margin:.8em 0 .4em}
+.rival-tools{background:#161543ba;border:1px solid #7e7cd4;border-radius:1em;margin:.8em 0 0;padding:.56em}
+.rival-entry label,.rival-tools label{display:block;margin:.32em auto;font-size:max(15px,.94em)}
+.rival-tools label{color:#7bffdf}
+#rival-code,#rival-copy{display:block;box-sizing:border-box;width:100%;height:2.4em;margin:.68em auto;background:#171343;color:#fff;border:2px solid #8d84ea;border-radius:.56em;font:inherit;font-size:max(16px,1.06em);text-align:center;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation}
+#rival-copy{margin:.26em auto;letter-spacing:.03em;font-family:monospace;font-weight:bold;color:#ffed93}
+#rival-code:focus,#rival-copy:focus{outline:3px solid #fddf65;outline-offset:2px}
+.rival-tools>div{display:flex;gap:.4em;justify-content:center;flex-wrap:wrap;margin:.57em 0}
+.rv-copy{padding:.35em .63em;font-size:max(14px,.8em);border:1px solid #7cdccc;background:linear-gradient(#167893,#205588)}
+.rival-tools small{display:block;font-size:max(13px,.78em);color:#d8dfff;line-height:1.22}
+dialog.rival-invite .action{width:94%}
+@media(max-width:370px){.rv-copy{padding:.26em .4em}.rival-tools>div{gap:.28em}}

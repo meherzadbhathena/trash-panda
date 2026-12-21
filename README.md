@@ -1,92 +1,65 @@
 <p align="center">
-  <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site"><img src="./promo/cover.webp" width="100%" alt="Play Trash Panda 2. Bandit makes off with a burger while Nia, Ruby and Sunny glare at him."></a>
+  <a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site"><img src="promo/one-more-bite.webp" width="100%" alt="Play Trash Panda 6 · One More Bite. Bandit bolts through the night market with a stolen burger, lobster and cake."></a>
 </p>
 
-<h1 align="center">Six chefs. One hungry raccoon. 30 seconds.</h1>
+<div align="center">
 
-<p align="center">
-  <strong><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Play now</a> · <a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site/#map">Pick a chef</a> · <a href="./promo/chef-heists.mp4">Gameplay video (29 seconds)</a></strong>
-</p>
+**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Play offline](#take-it-with-you)
 
-Sunny’s back is turned. The watermelon is an easy $30, but the pineapple cooler on the far side is worth $210. You’re reaching past the tacos when she starts to turn. **How long can you hold your nerve?**
+**24 seconds. Six chefs. One very hungry raccoon.**
 
-<p align="center">
-  <a href="./promo/chef-heists.mp4"><img src="./promo/sneak-peek.webp" width="100%" alt="Six animated heists. Bandit reaches for a snack, steals it as each chef starts to turn, then whistles innocently. Open the full gameplay video."></a>
-  <br>
-  <a href="./promo/chef-heists.mp4">Full gameplay video · MP4 · 6.6 MB</a> &nbsp;·&nbsp; <a href="./promo/all-six-heists.webp">See all six game screens</a>
-</p>
+</div>
 
-**Hold** to reach farther. **Release** on yellow to steal. **Freeze** on red. Play with a thumb, a mouse or the space bar.
-
-Time that first steal in the pink zone and Sunny’s $210 cooler pays **$840**. Land three perfect steals to trigger five seconds of **Fever**. Keep holding and sweep the table.
-
-## Pick your accomplice
+Three quick grabs and the dumpster opens. You're home free.  
+Then somebody brings out a **$5,000 birthday cake**. Do you run, or go back for the whole table?
 
 <table>
-  <tr>
-    <td align="center" width="33%"><img src="./art/panda0.webp" alt="Bandit eyeing the next plate" width="130"><br><strong>Bandit</strong><br>Knows the grill schedule.</td>
-    <td align="center" width="33%"><img src="./art/r1-2.webp" alt="Cinnamon whistling innocently" width="130"><br><strong>Cinnamon</strong><br>Has a very convincing alibi.</td>
-    <td align="center" width="33%"><img src="./art/r2-3.webp" alt="Frost grinning after a snack" width="130"><br><strong>Frost</strong><br>Already ate the evidence.</td>
-  </tr>
+<tr>
+<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/grabs.webp" width="100%" alt="Bandit grabs three dishes and unlocks the dumpster."></a><br><b>Grab three dishes</b><br>Tap for a bite. Hold for a platter.</td>
+<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/dodge.webp" width="100%" alt="The chef catches Bandit reaching. A quick downward swipe saves the run."></a><br><b>Duck!</b><br>Swipe down for your one escape from the chef.</td>
+<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/table.webp" width="100%" alt="Bandit steals the $10,000 table and gets away with $15,200."></a><br><b>Steal the table</b><br>Hold your nerve for another $10,000.</td>
+</tr>
 </table>
 
-Spend your haul on disguises and turn a cardboard fort into a treetop palace. Find all **25 snacks** for your food book, including the elusive **$1,000 golden burger**.
+## How to get away with dinner
 
-<p align="center">
-  <img src="./art/den0.webp" width="44%" alt="Your first hideout, a cardboard fort">
-  <img src="./art/loot24.webp" width="9%" alt="Golden burger">
-  <img src="./art/den3.webp" width="44%" alt="Your fully upgraded treetop palace">
-</p>
+- **Watch the chef.** Grab on green, let go on yellow and freeze on red. Keep switching plates to avoid a trap.
+- **Buy a little time.** Swipe up once to distract the dog. If the stack starts to tip, tap Bandit to steady it.
+- **Know when to run.** After three grabs, tap the dumpster to bank your haul. Every extra second puts dinner at risk.
 
-## Caught red-pawed
+<details>
+<summary>Playing on a keyboard?</summary>
 
-Even a failed heist gets you a souvenir. Share your wanted poster and challenge a friend to beat your haul.
+Hold <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for a dish. Use <kbd>↑</kbd> to distract, <kbd>↓</kbd> to dodge, <kbd>Space</kbd> to steady, <kbd>Enter</kbd> to escape and <kbd>Esc</kbd> to pause.
 
-<p align="center">
-  <img src="./promo/wanted.webp" width="72%" alt="Captain Crumbs, wanted for grand theft lobster. Haul $1,680. Sentenced to 30 days without garbage.">
-</p>
+</details>
 
-<h3 align="center"><a href="https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site">Can you beat Captain Crumbs’ $1,680 and get away clean?</a></h3>
+## Where to next?
 
-<p align="center">No install needed. Your progress saves in this browser.</p>
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#city"><img src="art/i-map.webp" width="105" alt=""><br><b>The Great Escape</b></a><br>Make it through all seven stops across the city.</td>
+<td align="center" width="33%"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bosses"><img src="art/run.webp" width="120" alt=""><br><b>Boss fights</b></a><br>Learn the tricks of six rival chefs.</td>
+<td align="center" width="33%"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#endless"><img src="art/bandit.webp" width="106" alt=""><br><b>Endless</b></a><br>Survive wave after wave and chase a new best.</td>
+</tr>
+</table>
+
+<div align="center">
+
+[Try today's challenge](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#daily) &nbsp; · &nbsp; [Recruit a sidekick](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#sidekicks) &nbsp; · &nbsp; [Visit the carnival](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#carnival)
+
+</div>
+
+## Take it with you
+
+Open **[the game](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** on your phone. You can play immediately or add it to your home screen.
+
+- **iPhone** — Open in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**.
+- **Android** — Open in Chrome and choose **⋮ → Add to Home screen → Install**.
+- **Offline on desktop** — Open [Trash-Panda-6.html](https://github.com/meherzadbhathena/trash-panda/blob/3cf17888becaadda630d635a02b74e4523502eca/Trash-Panda-6.html), click **Download raw file** and open the saved file in your browser. It includes the artwork and sound.
+
+Progress stays in the browser you play in. The offline edition keeps its own progress and local scores. Online rankings are available in Endless on the live game.
 
 ---
 
-<details>
-<summary><strong>For developers · Run locally, test the game, and explore the code</strong></summary>
-
-### Run locally
-
-From the repository root, start a static server with Python 3.
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-Open [localhost on port 8000](http://127.0.0.1:8000/). The game uses plain HTML, CSS, and JavaScript. It needs no build step, external assets, or API keys.
-
-### Tests
-
-Use Node.js 22 or newer. The tests use the built-in Node.js test runner and require no dependency installation.
-
-```sh
-node --test tests/model-check.cjs tests/interaction.cjs
-```
-
-The model tests cover timing, scoring, food rotation, and 500 simulated sessions. The interaction tests use simulated browser APIs for inputs, all six chefs and their 18 poses, venue switching, save data, and poster sharing.
-
-### Project layout
-
-| Path | Purpose |
-| --- | --- |
-| `index.html`, `game.css`, `v2.css` | Game screen and responsive layout |
-| `game.js` | Controls, animation, menus, and round results |
-| `heist.js` | Timing, locations, snacks, and scoring |
-| `journal.js` | Local saves, daily jobs, and upgrades |
-| `sfx.js`, `wanted.js` | Sound effects and shareable posters |
-| `art/` | Character sprites, food, scenery, icons, and fonts |
-| `promo/` | README art, animated preview, game screens and gameplay video |
-
-The bundled Nunito font is distributed under the [SIL Open Font License](art/OFL.txt).
-
-</details>
+[Run the source and tests](DEVELOPMENT.md) &nbsp; · &nbsp; [Play the original Trash Panda 2](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site) &nbsp; · &nbsp; [Version 2 archive](https://github.com/meherzadbhathena/trash-panda/releases/tag/v2.0.0)

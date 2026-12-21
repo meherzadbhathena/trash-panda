@@ -1,21 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="panda-six">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#121b5a">
-  <title>Trash Panda 2</title>
-  <meta name="description" content="Six chefs, one hungry raccoon and 30 seconds to steal dinner. Hold to reach, then let go before the chef catches you.">
-  <link rel="icon" href="art/panda0.webp">
-  <link rel="preload" href="art/yard.webp" as="image">
-  <link rel="preload" href="art/mascot.webp" as="image">
+  <meta name="theme-color" content="#27134d">
+  <title>Trash Panda 6 · One More Bite</title>
+  <meta name="description" content="Grab a snack, snatch the whole plate or steal the table. Beat six chefs in this one-thumb food heist.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trash Panda">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="art/app192.png">
+  <link rel="apple-touch-icon" href="art/app180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="art/roofs.webp" as="image">
+  <link rel="preload" href="art/dinner.webp" as="image">
   <link rel="preload" href="art/logo.webp" as="image">
-  <link rel="stylesheet" href="game.css?v=5">
-  <link rel="stylesheet" href="v2.css?v=5">
-  <script src="sfx.js?v=4" defer></script>
-  <script src="heist.js?v=5" defer></script>
-  <script src="journal.js?v=4" defer></script>
-  <script src="wanted.js?v=4" defer></script>
+  <link rel="stylesheet" href="game.css?v=6">
+  <link rel="stylesheet" href="v2.css?v=6">
+  <link rel="stylesheet" href="night.css?v=6">
+  <link rel="stylesheet" href="rewards.css?v=6">
+  <link rel="stylesheet" href="sprint.css?v=6">
+  <link rel="stylesheet" href="chefs.css?v=6">
+  <link rel="stylesheet" href="hideout.css?v=6">
+  <link rel="stylesheet" href="shame.css?v=6">
+  <link rel="stylesheet" href="rival.css?v=6">
+  <link rel="stylesheet" href="city.css?v=6">
+  <link rel="stylesheet" href="arena.css?v=6">
+  <link rel="stylesheet" href="crew.css?v=6">
+  <link rel="stylesheet" href="festival.css?v=6">
+  <link rel="stylesheet" href="atlas.css?v=6">
+  <link rel="stylesheet" href="v5.css?v=6">
+  <link rel="stylesheet" href="bite.css?v=6">
+  <script src="sfx.js?v=6" defer></script>
+  <script src="heist.js?v=6" defer></script>
+  <script src="endless.js?v=6" defer></script>
+  <script src="journal.js?v=6" defer></script>
+  <script src="wanted.js?v=6" defer></script>
+  <script src="rewards.js?v=6" defer></script>
+  <script src="market.js?v=6" defer></script>
+  <script src="sprint.js?v=6" defer></script>
+  <script src="chefs.js?v=6" defer></script>
+  <script src="hideout.js?v=6" defer></script>
+  <script src="shame.js?v=6" defer></script>
+  <script src="rival.js?v=6" defer></script>
+  <script src="city.js?v=6" defer></script>
+  <script src="crew.js?v=6" defer></script>
+  <script src="festival.js?v=6" defer></script>
+  <script src="arena.js?v=6" defer></script>
+  <script src="atlas.js?v=6" defer></script>
+  <script src="ranks.js?v=6" defer></script>
+  <script src="edition.js?v=6" defer></script>
+  <script src="bite-run.js?v=6" defer></script>
+  <script src="stack.js?v=6" defer></script>
+  <script src="bite.js?v=6" defer></script>
   <script src="game.js?v=6" defer></script>
 </head>
 <body>
@@ -48,52 +85,56 @@
   <div id="yard"></div><div id="motes"></div>
   <section id="home" aria-label="Trash Panda main menu">
     <div class="hero-shadow"></div>
-    <div id="mascot"><img src="art/mascot.webp" alt="A raccoon peeking out of a trash can with a cheeseburger"></div>
+    <div id="mascot"><img src="art/dinner.webp" alt="Bandit balancing a lobster, a burger and a wobbling pink cake"></div>
     <div class="start-group">
-      <h1><img src="art/logo.webp" alt="Trash Panda 2"><svg class="sequel" viewBox="0 0 106 118" aria-hidden="true">
-  <defs><linearGradient id="red2" x2="0" y2="1"><stop stop-color="#ff9982"/><stop offset=".34" stop-color="#ff4e46"/><stop offset="1" stop-color="#f31f51"/></linearGradient>
-  <path id="digit" d="M13 34Q25 5 60 8 97 11 94 41 92 61 56 76L91 73 88 99 12 100 13 79Q32 65 49 55 71 41 59 34 49 28 36 46Z"/></defs>
-  <g stroke-linejoin="round"><use href="#digit" transform="translate(0 6)" stroke="#9581ff" stroke-width="18"/><use href="#digit" transform="translate(0 6)" fill="#830e40" stroke="#100d34" stroke-width="13"/>
-  <use href="#digit" fill="#870d34" stroke="#160b32" stroke-width="15"/><use href="#digit" fill="#8a1447" transform="translate(0 5)"/><use href="#digit" fill="url(#red2)" stroke="#ffb884" stroke-width="1.7"/></g>
-  <path d="M26 28Q38 13 56 14" fill="none" stroke="#ffdfc2" stroke-linecap="round" stroke-width="5"/></svg></h1>
-      <button class="action play" data-do="play" aria-label="Play">
-        <svg viewBox="0 0 270 69" aria-hidden="true">
-          <path d="M13 12Q13 5 21 9L57 30Q65 35 57 40L21 61Q13 65 13 57Z" fill="#fff6cf" stroke="#3a2050" stroke-width="6" stroke-linejoin="round"/>
-          <g fill="#321947" fill-rule="evenodd" stroke="#321947" stroke-width="3" stroke-linejoin="round">
-            <path d="M83 9 107 8C134 7 133 47 108 47H99V60L83 61ZM98 21V35C113 36 114 20 103 21Z"/>
-            <path d="M132 8H148L147 47L166 46 163 60H131Z"/>
-            <path d="M185 9L206 8 221 59 204 61 202 52H186L184 60H168ZM194 20 188 41H200Z"/>
-            <path d="M212 9L230 8 239 28 248 8 265 9 246 42 246 60 230 61 231 42Z"/>
-          </g>
-        </svg>
-      </button>
-      <button id="place" data-do="map" aria-label="Choose location"><svg viewBox="0 0 32 38"><path d="M16 37S2 23 2 15a14 14 0 1 1 28 0C30 23 16 37 16 37Z" fill="#ffda45"/><circle cx="16" cy="15" r="6" fill="#212052"/></svg><span>Backyard BBQ</span></button>
+      <h1><img src="art/logo.webp" alt="Trash Panda 6"><svg class="sequel" viewBox="0 0 106 118" aria-hidden="true">
+        <defs>
+          <linearGradient id="berry" x2="0" y2="1"><stop stop-color="#dcff9b"/><stop offset=".28" stop-color="#5affa7"/><stop offset=".65" stop-color="#16d6bd"/><stop offset="1" stop-color="#0799ce"/></linearGradient>
+          <path id="six" fill-rule="evenodd" d="M89 9L78 32Q45 21 37 47C62 30 98 41 98 72C98 121 7 124 6 66Q4 -8 89 9ZM37 73C37 91 67 90 67 72C67 55 37 57 37 73Z"/>
+        </defs>
+        <g stroke-linejoin="round"><use href="#six" transform="translate(0 5)" stroke="#a490ff" stroke-width="18"/><use href="#six" transform="translate(0 6)" fill="#870e47" stroke="#130b35" stroke-width="13"/>
+        <use href="#six" fill="#850d44" stroke="#140c30" stroke-width="13"/><use href="#six" transform="translate(0 5)" fill="#075883"/><use href="#six" fill="url(#berry)" stroke="#ffe3ad" stroke-width="1.7"/></g>
+        <path d="M24 35 Q36 10 68 15" fill="none" stroke="#fff5d8" stroke-linecap="round" stroke-width="5"/>
+      </svg><span class="banner">★ One More Bite ★</span></h1>
+      <button class="action start-night" data-do="bite" aria-label="Play One More Bite"><svg class="go" viewBox="0 0 40 43" aria-hidden="true"><path d="M5 5Q5 1 10 4L35 18Q41 21 35 25L10 39Q5 42 5 36Z" stroke="#341642" stroke-width="4" stroke-linejoin="round" fill="#fffbdf"/></svg><span>Play heist</span></button>
+      <div class="submodes">
+        <button data-do="kitchens" class="submode duel"><img src="art/chef2.webp" alt="">Pick chef</button>
+        <button id="daily" data-do="modes" class="submode trial"><img src="art/loot1.webp" alt="">More modes</button>
+      </div>
     </div>
+    <button id="wanted-map" data-do="atlas" aria-label="City map and wanted level"><span>Wanted</span><b id="wanted-stars"></b><span class="city-label">City map</span></button>
     <div id="dock" role="navigation" aria-label="Game menu">
-      <button data-do="map"><img src="art/i-map.webp" alt="">Map</button>
+      <button data-do="crew"><span id="pal-icon"></span>Sidekicks</button>
       <button data-do="shop" id="outfits"><img src="art/i-shop.webp" alt="">Shop</button>
+      <button data-do="scores"><svg class="icon"><use href="#cup"/></svg>Scores</button>
+      <button data-do="festival" id="carnival"><img src="art/chest.webp" alt="">Carnival</button>
       <button data-do="den"><img src="art/i-den.webp" alt="">Hideout</button>
-      <button data-do="book"><img src="art/i-book.webp" alt="">Food book</button>
-      <button data-do="daily" id="daily"><img src="art/i-daily.webp" alt="">Daily</button>
     </div>
   </section>
+  <section id="bite" aria-label="One More Bite" hidden></section>
+  <section id="arena" hidden></section>
+  <section id="sprint" hidden></section>
+  <section id="outtake" hidden></section>
   <section id="board" hidden aria-label="Backyard barbecue">
     <div id="chef-zone">
       <div id="chef"><img src="art/chef0.webp?v=3" alt=""><img src="art/chef1.webp?v=3" alt=""><img src="art/chef2.webp?v=3" alt=""></div>
       <div id="signal" aria-live="polite"><svg class="icon"><use href="#sleep"/></svg><b>Safe</b><i></i></div>
     </div>
+    <div id="trick"></div>
     <div id="mood" hidden></div>
     <div id="twist" hidden><img alt=""><span></span></div>
     <div class="table"><div class="cloth"></div><div class="planks"></div></div>
     <div id="dishes">
-      <div class="plate"><div class="dish"></div><img src="art/loot0.webp" alt=""><span>$10</span></div>
-      <div class="plate"><div class="dish"></div><img src="art/loot1.webp" alt=""><span>$40</span></div>
-      <div class="plate"><div class="dish"></div><img src="art/loot2.webp" alt=""><span>$100</span></div>
+      <div class="plate"><div class="dish"></div><i class="mystery" aria-hidden="true"></i><img src="art/loot0.webp" alt=""><span>$10</span></div>
+      <div class="plate"><div class="dish"></div><i class="mystery" aria-hidden="true"></i><img src="art/loot1.webp" alt=""><span>$40</span></div>
+      <div class="plate"><div class="dish"></div><i class="mystery" aria-hidden="true"></i><img src="art/loot2.webp" alt=""><span>$100</span></div>
     </div>
+    <div id="partner" hidden></div>
     <div id="thief" class="wearer"><img class="portrait" src="art/panda0.webp" alt="Raccoon"><img class="hat" alt="" hidden></div>
     <canvas id="arm"></canvas>
     <div id="heat"><img src="art/i-fire.webp" alt=""><div><strong>Fever</strong><div id="pips"><i></i><i></i><i></i></div></div></div>
     <div id="ribbon" hidden></div>
+    <div id="mission" hidden><strong></strong><div class="goal-meter"><i></i></div><small></small></div>
     <div id="gain" hidden></div>
     <div id="control">
       <button class="action" id="reach"><svg class="icon"><use href="#paw"/></svg><span>Hold to reach</span></button>
