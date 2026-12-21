@@ -2,7 +2,7 @@
 // Unit-test fixture for the actual game JavaScript. No renderer, network, real
 // filesystem writes, browser, audio, cookies or hardware APIs are available.
 const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs'), path=require('node:path')
-const root=path.resolve(__dirname,'..')
+const root=path.resolve(__dirname,'../../game')
 const noop=()=>{},flush=()=>new Promise(r=>setImmediate(r))
 const camel=s=>s.replace(/-([a-z])/g,(_,a)=>a.toUpperCase())
 const attr=s=>Object.fromEntries([...s.matchAll(/([^\s="'>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)].map(m=>[m[1],m[2]??m[3]??m[4]??'']))

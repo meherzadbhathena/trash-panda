@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
 const [input,output]=process.argv.slice(2)
-assert(input&&output,'Usage: node scripts/check.cjs index.html Trash-Panda-6.html')
+assert(input&&output,'Usage: node tools/scripts/check.cjs game/index.html Trash-Panda-6.html')
 const src=path.dirname(path.resolve(input))
 const html=fs.readFileSync(output,'utf8'),index=fs.readFileSync(input,'utf8')
 const blocks=[...html.matchAll(/<script data-game="([^"]+)">([\s\S]*?)<\/script>/g)].map(m=>[m[1],m[2]])

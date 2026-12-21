@@ -1,7 +1,7 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path')
-const Stack=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../stack.js'),'utf8')+'\nBiteStack',{window:{devicePixelRatio:3}})
+const Stack=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../game/stack.js'),'utf8')+'\nBiteStack',{window:{devicePixelRatio:3}})
 const items=Array.from({length:24},(_,i)=>({food:i%5,tier:i%3+1,points:i*50}))
 function fixture(){
   let w=115,h=162

@@ -3,7 +3,7 @@
 // Run with the Acorn parser already installed from this game's lockfile.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
 const [input,output]=process.argv.slice(2)
-assert(input&&output,'Usage: node scripts/build.cjs index.html Trash-Panda-6.html')
+assert(input&&output,'Usage: node tools/scripts/build.cjs game/index.html Trash-Panda-6.html')
 const src=path.resolve(path.dirname(input)),acorn=require(require.resolve('acorn',{paths:[src]}))
 assert.notEqual(path.resolve(input),path.resolve(output))
 const read=file=>fs.readFileSync(path.join(src,file),'utf8')

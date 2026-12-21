@@ -5,9 +5,9 @@
   "description": "One More Bite, a one-thumb kitchen heist",
   "engines": { "node": ">=22.13.0" },
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
-    "build": "node scripts/prepare.mjs",
-    "offline": "node scripts/build.cjs index.html Trash-Panda-6.html && node scripts/check.cjs index.html Trash-Panda-6.html"
+    "test": "node --test tools/tests/*.test.cjs",
+    "build": "node tools/scripts/prepare.mjs",
+    "offline": "node tools/scripts/build.cjs game/index.html Trash-Panda-6.html && node tools/scripts/check.cjs game/index.html Trash-Panda-6.html"
   },
   "devDependencies": {
     "acorn": "8.16.0"

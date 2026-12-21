@@ -6,7 +6,7 @@ const {DatabaseSync}=require('node:sqlite')
 const {mkdirSync,mkdtempSync,readFileSync,rmSync}=require('node:fs')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
-const root=join(__dirname,'..')
+const root=join(__dirname,'../..')
 let fixture,worker,handle,Endless,db,sql
 
 test.before(async()=>{

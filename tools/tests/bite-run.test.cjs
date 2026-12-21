@@ -3,7 +3,7 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
-const src=fs.readFileSync(path.join(__dirname,'../bite-run.js'),'utf8')
+const src=fs.readFileSync(path.join(__dirname,'../../game/bite-run.js'),'utf8')
 const BiteRun=vm.runInNewContext(src+'\nBiteRun')
 function setup(level=0,random=.5){
   const events=[]
