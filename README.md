@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](promo/one-more-bite.mp4) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Play offline](#take-it-with-you)
+**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Play offline](#take-it-with-you)
 
 **24 seconds. Six chefs. One very hungry raccoon.**
 
@@ -15,21 +15,21 @@ Then somebody brings out a **$5,000 birthday cake**. Do you run, or go back for 
 
 <table>
 <tr>
-<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/grabs.webp" width="100%" alt="Bandit grabs three dishes and unlocks the dumpster."></a><br><b>Grab three dishes</b><br>Tap for a bite. Hold for a platter.</td>
-<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/dodge.webp" width="100%" alt="The chef catches Bandit reaching. A quick downward swipe saves the run."></a><br><b>Duck!</b><br>Swipe down to dodge the chef once.</td>
-<td width="33%" align="center"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/table.webp" width="100%" alt="Bandit steals the $10,000 table and gets away with $15,200."></a><br><b>Steal the table</b><br>Hold your nerve for another $10,000.</td>
+<td width="33%" align="center" valign="top"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/grabs.webp" width="100%" alt="Bandit grabs three dishes and unlocks the dumpster."></a><br><b>Grab three dishes</b><br>Tap for a bite. Hold for a platter.</td>
+<td width="33%" align="center" valign="top"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/dodge.webp" width="100%" alt="The chef catches Bandit reaching. A quick downward swipe saves the run."></a><br><b>Duck!</b><br>Swipe down to dodge the chef once.</td>
+<td width="33%" align="center" valign="top"><a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#bite"><img src="promo/table.webp" width="100%" alt="Bandit steals the $10,000 table and gets away with $15,200."></a><br><b>Steal the table</b><br>Hold your nerve for another $10,000.</td>
 </tr>
 </table>
 
 <p align="center">
-  <a href="promo/one-more-bite.mp4"><img src="promo/trailer.webp" width="100%" alt="Watch The $15,200 Getaway, a 22-second gameplay trailer."></a><br>
-  <a href="promo/one-more-bite.mp4"><strong>Watch the 22-second gameplay replay</strong></a> &nbsp; · &nbsp; <a href="https://github.com/meherzadbhathena/trash-panda/raw/main/promo/one-more-bite.mp4">Download MP4 with sound (7.1 MB)</a>
+  <a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer"><img src="promo/trailer.webp" width="100%" alt="Watch The $15,200 Getaway, a 22-second gameplay trailer."></a><br>
+  <a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer"><strong>Watch the 22-second gameplay replay</strong></a> &nbsp; · &nbsp; <a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/one-more-bite.mp4">Download MP4 with sound (7.1 MB)</a>
 </p>
 
 ## How to get away with dinner
 
 - **Watch the chef.** Grab on green, let go on yellow and freeze on red. Keep switching plates to avoid a trap.
-- **Buy a little time.** Swipe up while holding a plate to have the dog distract the chef once. If the stack starts to tip, tap Bandit to steady it.
+- **Buy a little time.** While holding a plate, swipe up to send in the dog. You get one distraction. If the stack starts to tip, tap Bandit to steady it.
 - **Know when to run.** After three grabs, tap the dumpster to bank your haul. Every extra second puts dinner at risk.
 
 <details>
@@ -55,7 +55,7 @@ Hold <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for a dish. Use <kbd>↑</kbd> t
 
 </div>
 
-**[Pick a chef and try to beat $15,200 →](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens)**
+**[Pick a chef and try to beat $15,200](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens)**
 
 ## Take it with you
 
@@ -69,4 +69,4 @@ Progress stays in the browser you play in. The offline edition keeps its own pro
 
 ---
 
-[Run the source and tests](DEVELOPMENT.md) &nbsp; · &nbsp; [Play the original Trash Panda 2](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site) &nbsp; · &nbsp; [Version 2 archive](https://github.com/meherzadbhathena/trash-panda/releases/tag/v2.0.0)
+[Releases](https://github.com/meherzadbhathena/trash-panda/releases) &nbsp; · &nbsp; [Run the source and tests](DEVELOPMENT.md) &nbsp; · &nbsp; [Play the original Trash Panda 2](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site) &nbsp; · &nbsp; [Version 2 archive](https://github.com/meherzadbhathena/trash-panda/releases/tag/v2.0.0)

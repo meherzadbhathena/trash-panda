@@ -52,3 +52,7 @@ Only Endless supports online scores. Deploy the client and server from the same 
 4. Supply the sign-in flow at `/signin-with-chatgpt` or change the sign-in link in `game/ranks.js` to match your provider. Rebuild after editing it.
 
 If your host already validates sessions, call the exported `ranks(request, db, viewerId)` adapter with the trusted user ID or `null`. Without a verified player, the board is read-only. Public rows contain game nicknames, scores, waves and a flag identifying the viewer's row. A deployment needs its own database and authentication configuration.
+
+## Trailer and artwork
+
+The [trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) replays the game’s own inputs and scoring rules. Its layout was recreated on Canvas with touch indicators and an original soundtrack. The full video, player, cover and animated previews live in `promo/`. Serve the repository root to preview `/promo/trailer.html` and its relative links. Keep the trailer outside the game’s offline cache so a new player can start without fetching the video.
