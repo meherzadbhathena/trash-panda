@@ -1120,6 +1120,29 @@ dialog.sh-gallery{width:min(94vw,37em,110dvh);padding:1em 1.15em 1.2em}
   .sh-still{width:min(72%,47dvh);margin-bottom:.5em}
 }
 
+/* The first view shows every combination. No purchase or previous catch is required. */
+dialog.sh-overview{width:min(96vw,46em);max-height:94dvh;padding:1.05em 1em 1.15em}
+.sh-overview h2{font-size:1.58em;margin:.08em 1.45em .16em}
+.sh-overview .hint{margin-bottom:.85em}
+.sh-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em}
+.sh-thumb{display:block;border-radius:.64em;border:2px solid #928ee7;background:#1a174a;box-shadow:0 .15em 0 var(--ink);overflow:hidden;touch-action:pan-y}
+.sh-thumb:hover,.sh-thumb:focus-visible{border-color:var(--gold);background:#33285e}
+.sh-thumb:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.sh-thumb .sh-shot{border-radius:0;pointer-events:none}
+.sh-thumb span{display:block;padding:.36em .12em;font-size:clamp(14px,1.6vw,.92em);line-height:1.1;color:#fff7d6}
+.sh-gallery .sh-back{margin:.9em auto 0;min-height:40px}
+@media(max-width:600px){
+  dialog.sh-overview{padding:1em .5em .7em}
+  .sh-overview h2{font-size:clamp(18px,5.2vw,24px);margin:.25em 1.6em .45em}
+  .sh-overview .hint{font-size:14px;margin:.65em 0}
+  .sh-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em .38em}
+  .sh-thumb{border-radius:.48em}
+  .sh-thumb span{font-size:clamp(12px,3.55vw,16px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .sh-gallery .sh-back{grid-column:1/-1;margin-top:.4em;min-height:32px}
+}
+
 </style>
   <style data-style="rival.css">
 .rival-open,.rv-copy{min-height:42px;padding:.4em 1em;color:#fffbdb;background:linear-gradient(165deg,#7155c2,#49358d);border:2px solid #b9a1ff;border-radius:2em;font-size:max(14px,.89em);box-shadow:0 .2em #180f47,inset 0 2px #ffffff22}
@@ -4543,19 +4566,43 @@ const Shame=(()=>{
     ['You like my new hat?','I’m in a bit of a twist.','There goes my jackpot!']
   ]
   let previewLevel,previewHero
-  function gallery(level=save.biteLevel,hero=save.hero){
+  const overviewPanel='sh-overview wide',detailPanel='sh-gallery wide'
+  function gallery(focus=-1){
     if(mode==='result')leave()
+    const photos=venues.map((v,level)=>crew.map((p,hero)=>{
+      const i=level*crew.length+hero
+      return button('shopen:'+i,shot(level,hero)+'<span>'+v.chef+' · '+p.name+'</span>',
+        'sh-thumb','aria-label="View '+pair(level,hero)+'"')
+    }).join('')).join('')
+    openPanel(overviewPanel,'Caught on camera',
+      '<p class="hint">All 18 scenes · Tap a picture to enlarge</p>'+
+      '<div class="sh-contact">'+photos+'</div>')
+    if(focus>=0){
+      const tile=dialog.querySelector('[data-do="shopen:'+focus+'"]')
+      tile?.focus({preventScroll:true})
+      tile?.scrollIntoView?.({block:'nearest'})
+    }
+  }
+  function closeGallery(){
+    if(panel!==detailPanel&&panel!==overviewPanel)return false
+    if(save.route)showFork()
+    else if(save.pending)showOffer()
+    else closePanel()
+    return true
+  }
+  function detail(level,hero){
     previewLevel=level
     previewHero=hero
     const cooks=venues.map((v,i)=>button('shchef:'+i,art(cookSrc(i,2))+'<span>'+v.chef+'</span>',
       'sh-option','aria-pressed="'+(i===level)+'"')).join('')
     const thieves=crew.map((p,i)=>button('shhero:'+i,art(portraitSrc(i,1))+'<span>'+p.name+'</span>',
       'sh-option','aria-pressed="'+(i===hero)+'"')).join('')
-    openPanel('sh-gallery wide','Caught on camera',
+    openPanel(detailPanel,'Caught on camera',
       '<div class="sh-lineup" role="group" aria-label="Choose a chef">'+cooks+'</div>'+
       '<figure class="sh-print" aria-live="polite">'+shot(level,hero)+
         '<figcaption><b>'+pair(level,hero)+'</b><span>“'+captions[level][hero]+'”</span></figcaption></figure>'+
-      '<div class="sh-lineup sh-heroes" role="group" aria-label="Choose a raccoon to preview">'+thieves+'</div>')
+      '<div class="sh-lineup sh-heroes" role="group" aria-label="Choose a raccoon to preview">'+thieves+'</div>'+
+      button('shback','All 18 pictures','tune sh-back'))
   }
   const reel=[
     ['Hot pursuit','Out of the frying pan…','CLANG!','swipe','bonk'],
@@ -4648,8 +4695,17 @@ const Shame=(()=>{
   function action(act,i){
     if(current){if(act==='shskip')finish();return true}
     if(act==='catches'){gallery();return true}
-    if(panel==='sh-gallery wide'&&((act==='shchef'&&venues[i])||(act==='shhero'&&crew[i]))){
-      gallery(act==='shchef'?i:previewLevel,act==='shhero'?i:previewHero)
+    if(act==='close'&&closeGallery())return true
+    if(panel===overviewPanel&&act==='shopen'&&Number.isInteger(i)&&i>=0&&i<venues.length*crew.length){
+      detail(Math.floor(i/crew.length),i%crew.length)
+      return true
+    }
+    if(panel===detailPanel&&act==='shback'){
+      gallery(previewLevel*crew.length+previewHero)
+      return true
+    }
+    if(panel===detailPanel&&((act==='shchef'&&venues[i])||(act==='shhero'&&crew[i]))){
+      detail(act==='shchef'?i:previewLevel,act==='shhero'?i:previewHero)
       dialog.querySelector('[data-do="'+act+':'+i+'"]')?.focus({preventScroll:true})
       return true
     }
@@ -4671,7 +4727,7 @@ const Shame=(()=>{
       if(!e.repeat)finish()
     }
   },true)
-  return {photo,pair,still,gallery,bust,show,action,active:()=>!!current}
+  return {photo,pair,still,gallery,closeGallery,bust,show,action,active:()=>!!current}
 })()
 
 </script>
@@ -5949,7 +6005,6 @@ const Edition=(()=>{
   function link(){
     if(dialog.open)return
     switch(location.hash){
-      case '#catches':Shame.gallery();break
       case '#bite':Bite.start();break
       case '#kitchens':Bite.kitchens();break
       case '#scores':Ladder.scores();break
@@ -6975,7 +7030,7 @@ function showBook(){
     const seen=venues.find(v=>v.special.includes(i)||v.mix.includes(i))
     return '<div class="item '+(got?'found':'missing')+'">'+art(lootSrc(i))+'<strong>'+name+'</strong><small>'+(got?'Collected':seen?seen.name:i>=25?'Night Market':'Any location')+'</small></div>'
   })
-  openPanel('book wide','Food book',button('catches','Caught on camera','tune album-btn')+button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
+  openPanel('book wide','Food book',button('catches','Caught on camera · 18','tune album-btn')+button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
 }
 function showDaily(){Rewards.show()}
 function pause(){
@@ -7432,6 +7487,7 @@ window.addEventListener('blur',()=>{if(mode==='play')pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()})
 dialog.addEventListener('cancel',e=>{
   e.preventDefault()
+  if(Shame.closeGallery())return
   if(mode==='bite-paused')return Bite.resume()
   if(panel==='offer'||panel==='route'||panel==='wave-clear')return
   if(mode==='pause')resume()
@@ -7490,7 +7546,8 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&mode==='home'){syncSettings();if(panel==='rewards wide')Rewards.show(true)}
 })
 syncSettings()
-if(save.route)showFork()
+if(window.location?.hash==='#catches')Shame.gallery()
+else if(save.route)showFork()
 else if(save.pending)showOffer()
 else {
   Rival.init()
