@@ -76,7 +76,7 @@ const Ladder=(()=>{
   function result(title='Run complete'){
     run.title=title
     const post=run.ticket&&run.total>0
-    openPanel('wave-result',title,breakdown()+
+    openPanel('wave-result',title,(game.reason==='caught'?Shame.still(game.level,save.hero):'')+breakdown()+
       '<p class="hint">'+won()+' · '+steals(game.grabs)+' this wave</p>'+
       (game.reason==='short'?'<p class="tiny">You needed '+game.goal+' steals. Try three quick grabs of the first dish.</p>':
        game.reason==='caught'?'<p class="tiny">Let go on yellow. Wait for green before reaching again.</p>':'')+

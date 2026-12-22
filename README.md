@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Download V6](https://github.com/meherzadbhathena/trash-panda/releases/tag/v6.0.0)
+**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Download V6](#take-it-with-you)
 
 **24 seconds. Six chefs. One very hungry raccoon.**
 
@@ -29,7 +29,7 @@ Then somebody brings out a **$5,000 birthday cake**. Do you run, or go back for 
 ## How to get away with dinner
 
 - **Watch the chef.** Grab on green, let go on yellow and freeze on red. Keep switching plates to avoid a trap.
-- **Buy a little time.** While holding a plate, swipe up to send in the dog once per heist. If the stack starts to tip, tap Bandit to steady it.
+- **Buy a little time.** While holding a plate, swipe up to send in the dog once per heist. If the stack starts to tip, tap your raccoon to steady it.
 - **Know when to run.** After three grabs, tap the dumpster to bank your haul. Every extra second puts dinner at risk.
 
 <details>
@@ -38,6 +38,14 @@ Then somebody brings out a **$5,000 birthday cake**. Do you run, or go back for 
 Hold <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for a dish. Use <kbd>↑</kbd> to distract, <kbd>↓</kbd> to dodge, <kbd>Space</kbd> to steady, <kbd>Enter</kbd> to escape and <kbd>Esc</kbd> to pause.
 
 </details>
+
+## [Caught on camera](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches)
+
+<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-ruby-bandit.webp" alt="Ruby catches Bandit with a towering cheeseburger."></a>
+<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-gia-cinnamon.webp" alt="Gia spots Cinnamon under the pizza dough."></a>
+<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-nia-frost.webp" alt="A lobster grabs Frost’s scarf on Nia’s yacht."></a>
+
+Six chefs, three raccoons and **18 different ways to get caught**. [Pick any pair in the album](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches) to see their scene without changing your equipment.
 
 ## Where to next?
 
@@ -63,10 +71,10 @@ Open **[the game](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.cha
 
 - **iPhone** — Open in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**.
 - **Android** — Open in Chrome and choose **⋮ → Add to Home screen → Install**.
-- **Offline on desktop** — [Download Trash Panda 6 (ZIP, 9.1 MB)](https://github.com/meherzadbhathena/trash-panda/releases/download/v6.0.0/Trash-Panda-6.zip), unzip it and open **Trash-Panda-6.html** in your browser. It includes the artwork and sound.
+- **Offline on desktop** — [Download Trash Panda 6 with all 18 catches (ZIP, 11.3 MB)](https://github.com/meherzadbhathena/trash-panda/raw/refs/heads/downloads/Trash-Panda-6.zip), unzip it and open **Trash-Panda-6.html** in your browser. It includes the artwork and sound.
 
 Progress stays in the browser you play in. The offline edition keeps its own progress and local scores. Online rankings are available in Endless on the live game.
 
 ---
 
-[Version 6 release](https://github.com/meherzadbhathena/trash-panda/releases/tag/v6.0.0) &nbsp; · &nbsp; [Run the source and tests](DEVELOPMENT.md) &nbsp; · &nbsp; [Play the original Trash Panda 2](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site) &nbsp; · &nbsp; [Version 2 archive](https://github.com/meherzadbhathena/trash-panda/releases/tag/v2.0.0)
+[Original v6.0.0 release](https://github.com/meherzadbhathena/trash-panda/releases/tag/v6.0.0) &nbsp; · &nbsp; [Run the source and tests](DEVELOPMENT.md) &nbsp; · &nbsp; [Play the original Trash Panda 2](https://trash-panda-picnic-heist.glitteringperiwinkle67.chatgpt.site) &nbsp; · &nbsp; [Version 2 archive](https://github.com/meherzadbhathena/trash-panda/releases/tag/v2.0.0)

@@ -111,13 +111,14 @@ const City=(()=>{
     if(g)g.launched=true
     closePanel();endGesture();setMode('sprint');board.hidden=true
     const level=g?.level??chef(next())
+    if(practice)preload(Shame.photo(level,save.hero))
     let active=true
     const done=({success,bonus,snacks,hits})=>{
       if(!active||mode!=='sprint')return
       active=false;SFX.scene('result')
       if(practice){
         mode='result'
-        openPanel('result dash','Chase practice',art(portraitSrc(save.hero,success?3:1),'','winner')+
+        openPanel('result dash','Chase practice',(success?art(portraitSrc(save.hero,3),'','winner'):Shame.still(level,save.hero))+
           '<p class="xp">'+(success?'Made it!':'Caught!')+' · '+snacks+' snacks · '+hits+' hits</p>'+
           '<p class="tiny">Choose a wanted level to practice. No coins at stake.</p>'+
           '<div class="practice-levels">'+[1,2,3,4,5].map(i=>button('drill:'+i,i+'★','drill','aria-pressed="'+(i===rank)+'"')).join('')+'</div>'+

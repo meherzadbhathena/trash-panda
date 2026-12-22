@@ -106,7 +106,7 @@ const Arena=(()=>{
     if(!valid(id)||live||save.pending||save.route||!['home','result'].includes(mode))return
     if(mode==='result')leave()
     closePanel();setMode('arena');board.hidden=true
-    backdrop(id);SFX.scene('play')
+    backdrop(id);SFX.scene('play');preload(Shame.photo(id,save.hero))
     const g=new Duel(id),host=root(),chef=venues[id].chef,kit=kits[id]
     const food=venues[id].special
     const hats=save.hat?'<img class="hat" data-hat="'+save.hat+'" src="art/'+save.hat+'.webp" alt="">':''
@@ -183,7 +183,7 @@ const Arena=(()=>{
       const next=save.duels.findIndex(x=>!x)
       const replay=win?(next<0?(id+1)%6:next):id
       openPanel('aa-result',title,
-        '<div class="aa-medal">'+art(win?portraitSrc(save.hero,3):cookSrc(id,2))+art(win?'art/crown.webp':portraitSrc(save.hero,1))+'</div>'+
+        (win?'<div class="aa-medal">'+art(portraitSrc(save.hero,3))+art('art/crown.webp')+'</div>':Shame.still(id,save.hero))+
         '<div class="aa-count">'+g.hits+' / 6 returns · '+g.best+' best streak</div>'+
         (win?prize+'<p class="xp">'+(earned()===6?'All six bosses beaten!':earned()+' of 6 bosses beaten')+'</p>':'<p class="tiny">'+kit[1]+'</p>')+
         button('duel:'+replay,win?'Fight '+venues[replay].chef:'Try again')+

@@ -29,7 +29,7 @@ const Bite=(()=>{
       '<div class="bt-note" id="bt-note"></div><canvas id="bt-arm"></canvas>'+
       '<div id="bt-call" role="status"></div><div id="bt-pay"></div>'+
       '<div id="bt-gag" hidden></div></div>'+
-      '<div id="bt-panic" hidden><div><b>CAUGHT!</b><strong>Swipe down</strong><svg viewBox="0 0 68 55"><path d="M8 6 34 29 60 6M8 25 34 48 60 25" stroke="#ffe051" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span><i id="bt-rescue"></i></span>'+button('dodge-bite','Dodge!','action')+'<small>One save per heist</small></div></div>'
+      '<div id="bt-panic" hidden><div><img id="bt-caught" alt=""><b>CAUGHT!</b><strong>Swipe down</strong><svg viewBox="0 0 68 55"><path d="M8 6 34 29 60 6M8 25 34 48 60 25" stroke="#ffe051" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span><i id="bt-rescue"></i></span>'+button('dodge-bite','Dodge!','action')+'<small>One save per heist</small></div></div>'
     stack=new BiteStack(by('stack'),url=>preload(url))
     layer=by('arm');ctx=layer.getContext('2d')
     pads=all('#bite .bt-pad');chef=by('chef');pal=by('pal');call=by('call')
@@ -189,7 +189,7 @@ const Bite=(()=>{
     const g=run
     if(g.over)return g.winning?'Dinner is served!':'Your bank is safe.'
     if(g.state==='panic')return 'Swipe down now!'
-    if(g.wobbly)return 'Tap Bandit to steady your stack!'
+    if(g.wobbly)return 'Tap '+crew[save.hero].name+' to steady your stack!'
     if(g.time<5)return g.unlocked?'Tap the dumpster before time runs out!':'Grab '+(3-g.grabs)+' more and get out!'
     if(g.state==='holding')return g.phase==='yellow'?'Let go before the chef looks!':g.tier===3?'Release to pull it back!':g.bait?'Flick up to distract the chef once.':'Big steals take longer to pull back.'
     if(g.phase==='red')return g.canBank?'You can escape while the chef watches.':'Hands off the dishes. Wait for green.'
@@ -277,6 +277,9 @@ const Bite=(()=>{
     stack.reset()
     by('gag').hidden=true
     changing(by('name'),shown)
+    by('caught').src=Shame.photo(level,save.hero)
+    by('caught').alt=Shame.pair(level,save.hero)
+    pal.querySelector('.bt-face').alt=crew[save.hero].name
     for(const [i,img] of all('#bt-chef img').entries())img.src=face(level,i)
     for(let i=0;i<4;i++)preload(portraitSrc(save.hero,i))
     const hat=pal.querySelector('.hat')
@@ -322,14 +325,15 @@ const Bite=(()=>{
     const hint=g.caught?'Let go on yellow. A full platter needs extra time to come back.':g.reason==='timeout'?(g.unlocked?'Tap the dumpster before the clock runs out. You can escape even on red.':'Three quick taps on different dishes will open the dumpster.'):g.table?'Somewhere, a chef is eating on the floor.':g.cake?'Next time, go for the $10,000 table!':'Hold the cake through the last mark to steal all three tiers.'
     const unlock=win?g.receipt.hats.concat(g.receipt.maps):[]
     openPanel('bt-result',title,
-      '<div class="bt-receipt">'+art(pic)+'<div><small>'+(win?(g.record?'Kitchen best':'Banked'):'Loot lost')+'</small><b>'+loot+'</b></div></div>'+
+      (g.caught?Shame.still(g.level,save.hero):'')+
+      '<div class="bt-receipt">'+(g.caught?'':art(pic))+'<div><small>'+(win?(g.record?'Kitchen best':'Banked'):'Loot lost')+'</small><b>'+loot+'</b></div></div>'+
       '<p class="hint">'+steals(g.grabs)+' · '+g.perfects+' perfect · '+g.saves+' dodged</p>'+
       '<p class="tiny">'+hint+'</p>'+
       (unlock.length?'<p class="v5-bank">Unlocked '+unlock.join(' · ')+'</p>':'')+
       (win&&g.receipt.extra?'<p class="tiny">Includes '+money(g.receipt.extra)+' hideout bonus</p>':'')+
       button('bite:'+g.level,win?'One more heist':'Try again')+
       (win?button('bite:'+next,'Next chef · '+kitchen(next),'tune bt-next'):'')+
-      '<div class="result-links">'+button('home','Main menu','link')+button('kitchens','Pick chef','link')+'</div>',false)
+      '<div class="result-links">'+button('home','Main menu','link')+(g.caught?button('shame','Outtakes','link'):'')+button('kitchens','Pick chef','link')+'</div>',false)
   }
   function pause(){
     if(!isActive())return
@@ -343,7 +347,7 @@ const Bite=(()=>{
     openPanel('bt-paused','Paused','<p class="hint"><b>'+shown+' · '+trait+'</b><br>'+rule+'</p>'+
       '<div class="bt-rules"><p><b>Hold a dish.</b> Release for a bite, meal or platter. Prices under dishes show a full platter. Let go on yellow. Freeze on red.</p>'+
       '<p><b>Swipe up</b> to distract once. If caught, <b>swipe down</b> for one rescue. Switch plates to avoid traps.</p>'+
-      '<p>Tap Bandit to steady a tilting stack. After three grabs, <b>tap the dumpster before 24s</b> or lose the haul.</p></div>'+
+      '<p>Tap '+crew[save.hero].name+' to steady a tilting stack. After three grabs, <b>tap the dumpster before 24s</b> or lose the haul.</p></div>'+
       '<p class="tiny">1 / 2 / 3 · Hold a dish &nbsp; ↑ · Distract &nbsp; ↓ · Dodge<br>Space · Steady &nbsp; Enter · Escape</p>'+
       button('resume-bite','Resume')+'<div class="foot">'+button('home','End run','link')+button('sound','','orb')+'</div>',false)
   }

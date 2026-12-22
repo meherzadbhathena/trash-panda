@@ -184,3 +184,26 @@
  #bt-lure img{height:86%}
  .bt-hud{top:.75%}
 }
+
+/* Keep the swipe lane and Dodge target unobstructed during the rescue window. */
+#bt-panic{background:radial-gradient(ellipse,#430d37ce,#670729ee)}
+#bt-panic>div{width:min(96vw,67dvh,590px);padding:1.5dvh 1.6vw}
+#bt-caught{min-width:0;width:100%;border:.15em solid #ffefbb;box-shadow:0 .17em #22103b,0 .4em 1.5em #210631a8;transform:rotate(-2deg)}
+#bt-panic b{margin-top:-.4em;transform:rotate(-4deg);position:relative}
+#bt-panic strong{margin-top:.23em;transform:none}
+#bt-panic span{width:82%}
+#bt-panic .action{width:72%;margin:.84em auto .56em}
+.bt-result .sh-still+.bt-receipt>div{display:flex;align-items:center;gap:.62em;margin-bottom:.35em}
+.bt-result .sh-still+.bt-receipt b{font-size:1.58em}
+@media(max-height:540px) and (orientation:landscape){
+  #bt-panic>div{width:min(96vw,169dvh);grid-template-columns:57% 40%;gap:0 3%;align-items:center;font-size:clamp(13px,3.8dvh,20px)}
+  #bt-caught{grid-column:1;grid-row:1/7}
+  #bt-panic>div>:not(img){grid-column:2}
+  #bt-panic b{margin-top:0}
+  #bt-panic .action{min-height:40px}
+  #bt-panic small{font-size:.95em}
+  .bt-result:has(.sh-still){width:min(94vw,53em);padding:.8em 1.3em}
+  .bt-result .sh-still{float:left;width:45%;margin:.45em 1.2em .6em 0}
+  .bt-result:has(.sh-still) .action{width:43%}
+  .bt-result:has(.sh-still) .result-links{margin-top:0}
+}

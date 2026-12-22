@@ -88,7 +88,7 @@ function showHelp(){
   openPanel('help','How to play','<div class="steps">'+
     row('paw','One More Bite.','Hold any dish for a bite, a meal or the whole platter. Bigger steals take longer to bring back. Yellow means let go!')+
     row('clock','Get out in 24 seconds.','After three steals, tap the dumpster to keep your haul. Stay for the birthday cake and you could even steal the table.')+
-    row('watch','Dodge once.','When caught, swipe down. Flick up while holding to distract the chef once per round. Visit different dishes to avoid traps. Tap Bandit to steady the stack.')+
+    row('watch','Dodge once.','When caught, swipe down. Flick up while holding to distract the chef once per round. Visit different dishes to avoid traps. Tap '+crew[save.hero].name+' to steady the stack.')+
     '<p class="tiny">Keyboard · Hold 1, 2 or 3 to steal. ↑ distracts, ↓ dodges, Space steadies and Enter escapes.</p>'+
     '<h3>Other modes</h3>'+
     row('paw','Hold to reach.','Let go when a plate glows. Hold longer to reach bigger prizes. A sparkling can hides a surprise.')+
@@ -140,7 +140,7 @@ function showBook(){
     const seen=venues.find(v=>v.special.includes(i)||v.mix.includes(i))
     return '<div class="item '+(got?'found':'missing')+'">'+art(lootSrc(i))+'<strong>'+name+'</strong><small>'+(got?'Collected':seen?seen.name:i>=25?'Night Market':'Any location')+'</small></div>'
   })
-  openPanel('book wide','Food book',button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
+  openPanel('book wide','Food book',button('catches','Caught on camera','tune album-btn')+button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
 }
 function showDaily(){Rewards.show()}
 function pause(){
@@ -182,6 +182,7 @@ function start(level=save.level,practice=false,stake=0,run={}){
   Crew.init(game);initMission(game);Chefs.init(game);City.setup(game)
   board.setAttribute('aria-label',(game.night?'Night Market':game.venue.name)+' with Chef '+game.venue.chef)
   for(const [i,img] of all('#chef img').entries())img.src=cookSrc(level,i)
+  preload(Shame.photo(game.level,save.hero))
   for(let i=0;i<4;i++)preload(portraitSrc(save.hero,i))
   sound('start')
   pull=null;hintUntil=0;currentPose=-1
@@ -341,7 +342,8 @@ function replay(){
 function showBusted(evidence){
   const id=evidence??game.food[0]
   const lost=game.pot+game.stake+game.score
-  const data={hero:portraitSrc(save.hero,1),hat:save.hat?'art/'+save.hat+'.webp':'',
+  const data={shot:Shame.photo(game.level,save.hero),pair:Shame.pair(game.level,save.hero),
+    hero:portraitSrc(save.hero,1),hat:save.hat?'art/'+save.hat+'.webp':'',
     food:lootSrc(id),foodName:foods[id],location:game.night?"Night Market":game.venue.name,haul:lost,
     alias:pick(['Big Snacks','The Crumb Boss','Sir Steals-a-Lot','Sticky Paws','Bin Diesel','Captain Crunchy']),
     sentence:pick(['30 days without garbage','Six weeks on dish duty','One month of kale','A year of cold leftovers','200 hours of sweeping','Two weeks without snacks'])}

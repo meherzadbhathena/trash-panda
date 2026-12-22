@@ -14,8 +14,8 @@
   const ink = '#241840', red = '#b12a37', ivory = '#fff5dc'
   async function paint(canvas, data) {
     files.delete(canvas)
-    const [hero, hat, food, logo] = await Promise.all([
-      art(data.hero), art(data.hat), art(data.food), art('art/logo.webp'),
+    const [hero, hat, food, logo, shot] = await Promise.all([
+      art(data.hero), art(data.hat), art(data.food), art('art/logo.webp'), art(data.shot),
       document.fonts?.load('bold 60px Snack').catch(() => {})
     ])
     canvas.width = 1320
@@ -27,7 +27,7 @@
     const haul = '$' + Math.round(Number(data.haul) || 0).toLocaleString('en-US')
     const crime = 'Grand theft ' + data.foodName
     canvas.setAttribute('role','img')
-    canvas.setAttribute('aria-label', 'Wanted! ' + data.alias + ' for ' + crime +
+    canvas.setAttribute('aria-label', (data.pair ? data.pair + '. ' : '') + 'Wanted! ' + data.alias + ' for ' + crime +
       ' at ' + data.location + '. Haul ' + haul + '. Sentenced to ' + data.sentence + '.')
     function rect(x, y, width, height, radius, color) {
       c.beginPath()
@@ -101,11 +101,18 @@
       line(-256,y+30,-223,y+30,5,'#403373a6')
       line(223,y+30,256,y+30,5,'#403373a6')
     }
+    // The wide snapshot names the pair. Keep the equipped hat and actual
+    // stolen dish on the booking strip underneath, even for a different menu.
+    if (shot) {
+      c.drawImage(shot,-256,-308,512,256)
+      rect(-256,-52,512,58,0,ink)
+      label(data.pair,0,-21,39,474,ivory)
+    }
     if (hero) {
       const pirate = /pirate/.test(data.hat), crown = /crown/.test(data.hat)
-      const heroWidth = !hat ? 490 : pirate ? 365 : 400
+      const heroWidth = shot ? (hat ? 141 : 218) : !hat ? 490 : pirate ? 365 : 400
       const heroHeight = heroWidth * hero.naturalHeight / hero.naturalWidth
-      const bottom = 233, mid = -10
+      const bottom = 233, mid = shot ? -112 : -10
       c.shadowColor='#25164780'; c.shadowBlur=10; c.shadowOffsetY=6
       image(hero,mid,bottom-heroHeight/2,heroWidth)
       if(hat){
@@ -114,6 +121,12 @@
         const y = bottom-heroHeight*(pirate ? .735 : crown ? .79 : .71)
         image(hat,x,y-width*hat.naturalHeight/hat.naturalWidth/2,width,-.1)
       }
+    }
+    if (food && shot) {
+      c.save()
+      c.translate(111,108)
+      c.scale(.79,.79)
+      c.translate(-149,-112)
     }
     if (food) {
       image(food,149,125,188,.13)
@@ -128,6 +141,7 @@
         c.restore()
       }
     }
+    if (food && shot) c.restore()
     c.restore()
     label('“'+data.alias+'”',0,281,75,498,ink,.05)
     c.restore()
@@ -135,7 +149,8 @@
     if(logo) {
       c.save()
       c.shadowOffsetY=6; c.shadowColor='#170e4f6b'
-      image(logo,138,111,212,-.1)
+      if(shot)image(logo,90,508,139,-.16)
+      else image(logo,138,111,212,-.1)
       c.restore()
     }
 

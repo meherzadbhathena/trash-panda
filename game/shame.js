@@ -1,5 +1,34 @@
 'use strict'
 const Shame=(()=>{
+  // A catch always belongs to the current kitchen and equipped raccoon.
+  // The album preview deliberately has its own selection, separate from save.
+  const photo=(level,hero)=>'art/caught-'+venues[level].chef.toLowerCase()+'-'+crew[hero].name.toLowerCase()+'.webp'
+  const pair=(level,hero)=>venues[level].chef+' caught '+crew[hero].name
+  const shot=(level,hero)=>art(photo(level,hero),pair(level,hero),'sh-shot')
+  const still=(level,hero)=>'<figure class="sh-still">'+shot(level,hero)+'<figcaption>'+pair(level,hero)+'</figcaption></figure>'
+  const captions=[
+    ['You said I could have one burger!','What mustard?','Let go. I saw it first!'],
+    ['Those seeds were already there.','One sip. Very long straw.','So much for my taco hideout.'],
+    ['I only asked for a slice!','I was letting the dough rise.','How long is this cheese?!'],
+    ['How did you find me?','Wait! That roll is mine!','Your lobster caught me first!'],
+    ['I ordered this to go.','Surprise! I’m the filling.','A little flaky, I admit.'],
+    ['You like my new hat?','I’m in a bit of a twist.','There goes my jackpot!']
+  ]
+  let previewLevel,previewHero
+  function gallery(level=save.biteLevel,hero=save.hero){
+    if(mode==='result')leave()
+    previewLevel=level
+    previewHero=hero
+    const cooks=venues.map((v,i)=>button('shchef:'+i,art(cookSrc(i,2))+'<span>'+v.chef+'</span>',
+      'sh-option','aria-pressed="'+(i===level)+'"')).join('')
+    const thieves=crew.map((p,i)=>button('shhero:'+i,art(portraitSrc(i,1))+'<span>'+p.name+'</span>',
+      'sh-option','aria-pressed="'+(i===hero)+'"')).join('')
+    openPanel('sh-gallery wide','Caught on camera',
+      '<div class="sh-lineup" role="group" aria-label="Choose a chef">'+cooks+'</div>'+
+      '<figure class="sh-print" aria-live="polite">'+shot(level,hero)+
+        '<figcaption><b>'+pair(level,hero)+'</b><span>“'+captions[level][hero]+'”</span></figcaption></figure>'+
+      '<div class="sh-lineup sh-heroes" role="group" aria-label="Choose a raccoon to preview">'+thieves+'</div>')
+  }
   const reel=[
     ['Hot pursuit','Out of the frying pan…','CLANG!','swipe','bonk'],
     ['Curbside pickup','Is this the express bin?','BEEP!','thud','siren'],
@@ -51,14 +80,19 @@ const Shame=(()=>{
   }
   function play(i,{level,hero,hat,done},tag){
     const screen=$('outtake')
-    const clip=reel[i]
+    const replay=tag==='Replay'
+    const clip=replay?reel[i]:[pair(level,hero),captions[level][hero],'','camera','mischief']
     const rest=Array.from(screen.parentElement?.children||[]).filter(el=>el!==screen&&!el.inert)
     for(const sibling of rest)sibling.inert=true
     screen.setAttribute('role','dialog')
     screen.setAttribute('aria-modal','true')
     screen.setAttribute('aria-label',clip[0]+'. '+clip[1])
     const skip=button('shskip','<span>Skip</span>','sh-skip','aria-label="Skip outtake"')
-    screen.innerHTML='<div class="sh-card"><div class="sh-label">'+tag+' · 0'+(i+1)+'</div>'+scene(i,level,hero,hat)+'<b class="sh-caption">'+clip[1]+'</b></div>'+skip
+    const label=replay?'Replay · 0'+(i+1):clip[0]
+    const image=replay?scene(i,level,hero,hat):shot(level,hero)
+    const bonus=tag==='New outtake'?'<small class="sh-bonus">Outtake unlocked · '+reel[i][0]+'</small>':''
+    screen.innerHTML='<div class="sh-card"><div class="sh-label">'+label+'</div>'+image+
+      '<b class="sh-caption">'+clip[1]+'</b>'+bonus+'</div>'+skip
     screen.hidden=false
     screen.querySelector('button').focus({preventScroll:true})
     current={done,rest,timers:[setTimeout(()=>sound(clip[3]),325),setTimeout(()=>sound(clip[4]),835),setTimeout(finish,2150)]}
@@ -85,6 +119,12 @@ const Shame=(()=>{
   }
   function action(act,i){
     if(current){if(act==='shskip')finish();return true}
+    if(act==='catches'){gallery();return true}
+    if(panel==='sh-gallery wide'&&((act==='shchef'&&venues[i])||(act==='shhero'&&crew[i]))){
+      gallery(act==='shchef'?i:previewLevel,act==='shhero'?i:previewHero)
+      dialog.querySelector('[data-do="'+act+':'+i+'"]')?.focus({preventScroll:true})
+      return true
+    }
     if(act==='shame'){show();return true}
     if(act==='shreplay'){
       if(panel==='shame wide'&&reel[i]&&save.gags.includes(i)){
@@ -103,5 +143,5 @@ const Shame=(()=>{
       if(!e.repeat)finish()
     }
   },true)
-  return {bust,show,action,active:()=>!!current}
+  return {photo,pair,still,gallery,bust,show,action,active:()=>!!current}
 })()
