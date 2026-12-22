@@ -66,7 +66,6 @@ const Edition=(()=>{
   function link(){
     if(dialog.open)return
     switch(location.hash){
-      case '#catches':Shame.gallery();break
       case '#bite':Bite.start();break
       case '#kitchens':Bite.kitchens();break
       case '#scores':Ladder.scores();break

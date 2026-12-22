@@ -15,19 +15,43 @@ const Shame=(()=>{
     ['You like my new hat?','I’m in a bit of a twist.','There goes my jackpot!']
   ]
   let previewLevel,previewHero
-  function gallery(level=save.biteLevel,hero=save.hero){
+  const overviewPanel='sh-overview wide',detailPanel='sh-gallery wide'
+  function gallery(focus=-1){
     if(mode==='result')leave()
+    const photos=venues.map((v,level)=>crew.map((p,hero)=>{
+      const i=level*crew.length+hero
+      return button('shopen:'+i,shot(level,hero)+'<span>'+v.chef+' · '+p.name+'</span>',
+        'sh-thumb','aria-label="View '+pair(level,hero)+'"')
+    }).join('')).join('')
+    openPanel(overviewPanel,'Caught on camera',
+      '<p class="hint">All 18 scenes · Tap a picture to enlarge</p>'+
+      '<div class="sh-contact">'+photos+'</div>')
+    if(focus>=0){
+      const tile=dialog.querySelector('[data-do="shopen:'+focus+'"]')
+      tile?.focus({preventScroll:true})
+      tile?.scrollIntoView?.({block:'nearest'})
+    }
+  }
+  function closeGallery(){
+    if(panel!==detailPanel&&panel!==overviewPanel)return false
+    if(save.route)showFork()
+    else if(save.pending)showOffer()
+    else closePanel()
+    return true
+  }
+  function detail(level,hero){
     previewLevel=level
     previewHero=hero
     const cooks=venues.map((v,i)=>button('shchef:'+i,art(cookSrc(i,2))+'<span>'+v.chef+'</span>',
       'sh-option','aria-pressed="'+(i===level)+'"')).join('')
     const thieves=crew.map((p,i)=>button('shhero:'+i,art(portraitSrc(i,1))+'<span>'+p.name+'</span>',
       'sh-option','aria-pressed="'+(i===hero)+'"')).join('')
-    openPanel('sh-gallery wide','Caught on camera',
+    openPanel(detailPanel,'Caught on camera',
       '<div class="sh-lineup" role="group" aria-label="Choose a chef">'+cooks+'</div>'+
       '<figure class="sh-print" aria-live="polite">'+shot(level,hero)+
         '<figcaption><b>'+pair(level,hero)+'</b><span>“'+captions[level][hero]+'”</span></figcaption></figure>'+
-      '<div class="sh-lineup sh-heroes" role="group" aria-label="Choose a raccoon to preview">'+thieves+'</div>')
+      '<div class="sh-lineup sh-heroes" role="group" aria-label="Choose a raccoon to preview">'+thieves+'</div>'+
+      button('shback','All 18 pictures','tune sh-back'))
   }
   const reel=[
     ['Hot pursuit','Out of the frying pan…','CLANG!','swipe','bonk'],
@@ -120,8 +144,17 @@ const Shame=(()=>{
   function action(act,i){
     if(current){if(act==='shskip')finish();return true}
     if(act==='catches'){gallery();return true}
-    if(panel==='sh-gallery wide'&&((act==='shchef'&&venues[i])||(act==='shhero'&&crew[i]))){
-      gallery(act==='shchef'?i:previewLevel,act==='shhero'?i:previewHero)
+    if(act==='close'&&closeGallery())return true
+    if(panel===overviewPanel&&act==='shopen'&&Number.isInteger(i)&&i>=0&&i<venues.length*crew.length){
+      detail(Math.floor(i/crew.length),i%crew.length)
+      return true
+    }
+    if(panel===detailPanel&&act==='shback'){
+      gallery(previewLevel*crew.length+previewHero)
+      return true
+    }
+    if(panel===detailPanel&&((act==='shchef'&&venues[i])||(act==='shhero'&&crew[i]))){
+      detail(act==='shchef'?i:previewLevel,act==='shhero'?i:previewHero)
       dialog.querySelector('[data-do="'+act+':'+i+'"]')?.focus({preventScroll:true})
       return true
     }
@@ -143,5 +176,5 @@ const Shame=(()=>{
       if(!e.repeat)finish()
     }
   },true)
-  return {photo,pair,still,gallery,bust,show,action,active:()=>!!current}
+  return {photo,pair,still,gallery,closeGallery,bust,show,action,active:()=>!!current}
 })()

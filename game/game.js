@@ -140,7 +140,7 @@ function showBook(){
     const seen=venues.find(v=>v.special.includes(i)||v.mix.includes(i))
     return '<div class="item '+(got?'found':'missing')+'">'+art(lootSrc(i))+'<strong>'+name+'</strong><small>'+(got?'Collected':seen?seen.name:i>=25?'Night Market':'Any location')+'</small></div>'
   })
-  openPanel('book wide','Food book',button('catches','Caught on camera','tune album-btn')+button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
+  openPanel('book wide','Food book',button('catches','Caught on camera · 18','tune album-btn')+button('shame','Wall of Shame · '+save.gags.length+'/6','tune album-btn')+'<p class="hint">'+save.foods.length+' of '+foods.length+' found · Keep every discovery, even if caught.</p><div class="collection">'+entries.join('')+'</div>')
 }
 function showDaily(){Rewards.show()}
 function pause(){
@@ -597,6 +597,7 @@ window.addEventListener('blur',()=>{if(mode==='play')pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()})
 dialog.addEventListener('cancel',e=>{
   e.preventDefault()
+  if(Shame.closeGallery())return
   if(mode==='bite-paused')return Bite.resume()
   if(panel==='offer'||panel==='route'||panel==='wave-clear')return
   if(mode==='pause')resume()
@@ -655,7 +656,8 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&mode==='home'){syncSettings();if(panel==='rewards wide')Rewards.show(true)}
 })
 syncSettings()
-if(save.route)showFork()
+if(window.location?.hash==='#catches')Shame.gallery()
+else if(save.route)showFork()
 else if(save.pending)showOffer()
 else {
   Rival.init()

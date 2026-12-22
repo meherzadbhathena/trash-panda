@@ -145,3 +145,26 @@ dialog.sh-gallery{width:min(94vw,37em,110dvh);padding:1em 1.15em 1.2em}
   .sh-heroes span{font-size:.89em}
   .sh-still{width:min(72%,47dvh);margin-bottom:.5em}
 }
+
+/* The first view shows every combination. No purchase or previous catch is required. */
+dialog.sh-overview{width:min(96vw,46em);max-height:94dvh;padding:1.05em 1em 1.15em}
+.sh-overview h2{font-size:1.58em;margin:.08em 1.45em .16em}
+.sh-overview .hint{margin-bottom:.85em}
+.sh-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em}
+.sh-thumb{display:block;border-radius:.64em;border:2px solid #928ee7;background:#1a174a;box-shadow:0 .15em 0 var(--ink);overflow:hidden;touch-action:pan-y}
+.sh-thumb:hover,.sh-thumb:focus-visible{border-color:var(--gold);background:#33285e}
+.sh-thumb:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.sh-thumb .sh-shot{border-radius:0;pointer-events:none}
+.sh-thumb span{display:block;padding:.36em .12em;font-size:clamp(14px,1.6vw,.92em);line-height:1.1;color:#fff7d6}
+.sh-gallery .sh-back{margin:.9em auto 0;min-height:40px}
+@media(max-width:600px){
+  dialog.sh-overview{padding:1em .5em .7em}
+  .sh-overview h2{font-size:clamp(18px,5.2vw,24px);margin:.25em 1.6em .45em}
+  .sh-overview .hint{font-size:14px;margin:.65em 0}
+  .sh-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em .38em}
+  .sh-thumb{border-radius:.48em}
+  .sh-thumb span{font-size:clamp(12px,3.55vw,16px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .sh-gallery .sh-back{grid-column:1/-1;margin-top:.4em;min-height:32px}
+}

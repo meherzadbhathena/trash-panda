@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Download V6](#take-it-with-you)
+**[▶ Play Trash Panda 6](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site)** &nbsp; · &nbsp; [Watch the trailer](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/trailer) &nbsp; · &nbsp; [All 18 catches](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/catches) &nbsp; · &nbsp; [Pick a chef](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#kitchens) &nbsp; · &nbsp; [Download V6](#take-it-with-you)
 
 **24 seconds. Six chefs. One very hungry raccoon.**
 
@@ -39,13 +39,11 @@ Hold <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for a dish. Use <kbd>↑</kbd> t
 
 </details>
 
-## [Caught on camera](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches)
+## [Caught on camera](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/catches)
 
-<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-ruby-bandit.webp" alt="Ruby catches Bandit with a towering cheeseburger."></a>
-<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-gia-cinnamon.webp" alt="Gia spots Cinnamon under the pizza dough."></a>
-<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches"><img width="32%" src="game/art/caught-nia-frost.webp" alt="A lobster grabs Frost’s scarf on Nia’s yacht."></a>
+[Browse all 18 illustrations](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/catches) &nbsp; · &nbsp; [View the full-size poster](promo/all-catches.jpg)
 
-Six chefs, three raccoons and **18 different ways to get caught**. [Pick any pair in the album](https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/#catches) to see their scene without changing your equipment.
+<a href="https://trash-panda-6-one-more-bite.glitteringperiwinkle67.chatgpt.site/promo/catches"><img src="promo/all-catches.jpg" width="100%" alt="All 18 catches. Each chef has a row and Bandit, Cinnamon and Frost each have a column."></a>
 
 ## Where to next?
 

@@ -94,6 +94,16 @@ test('The #catches album previews all pairs without buying or equipping anything
   const a=sim({hash:'#catches',save:{bank:250,hero:1,characters:[1],biteLevel:2}})
   const original=JSON.stringify(a.snap().save)
   const preview=()=>a.popup.querySelector('img.sh-shot')
+  const thumbs=()=>a.popup.querySelectorAll('img.sh-shot').map(img=>img.src)
+  const expected=chefs.flatMap(chef=>pandas.map(hero=>photo(chef,hero)))
+  assert.deepEqual(thumbs(),expected)
+  for (const [i,path] of expected.entries()){
+    a.click('shopen:'+i)
+    assert.equal(preview().src,path)
+    a.click('shback')
+    assert.deepEqual(thumbs(),expected)
+  }
+  a.click('shopen:7')
   assert.equal(preview().src,photo('Gia','Cinnamon'))
   for(const [level,chef] of chefs.entries()){
     a.click('shchef:'+level)
@@ -107,7 +117,23 @@ test('The #catches album previews all pairs without buying or equipping anything
   }
   assert.equal(JSON.stringify(a.snap().save),original)
   a.click('close');a.click('modes');a.click('book');a.click('catches')
-  assert.equal(preview().src,photo('Gia','Cinnamon'))
+  assert.deepEqual(thumbs(),expected)
   a.click('close');a.click('bite')
   assert.equal(a.byId('bt-caught').src,photo('Gia','Cinnamon'))
+})
+
+test('The direct gallery link also works with an unclaimed reward or a saved market run',()=>{
+  const cases=[
+    ['pending',{level:0,score:450,grabs:3,perfects:1},'offer'],
+    ['route',{stage:1,middle:3,pot:1110,grabs:4,perfects:1,gems:2,cards:['shield','clock','bolt']},'route']
+  ]
+  for(const [field,value,panel] of cases){
+    const a=sim({hash:'#catches',save:{[field]:value,bank:50}})
+    assert.equal(a.popup.querySelectorAll('img.sh-shot').length,18)
+    a.click('shopen:17')
+    a.click('close')
+    assert.equal(a.snap().panel,panel)
+    assert.deepEqual(structuredClone(a.snap().save[field]),value)
+    assert.equal(a.snap().save.bank,50)
+  }
 })
